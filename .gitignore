@@ -1,0 +1,4 @@
+clients/
+.env
+.env.*
+__pycache__/
