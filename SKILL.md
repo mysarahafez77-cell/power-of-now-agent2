@@ -2,8 +2,8 @@
 name: agent-2-strategist
 description: Power of Now Master Marketing Strategist Agent (Retail & F&B, B2C). Operates exclusively on verified Agent 1 Supabase data and the unified 8-field Evidence Package, orchestrating Specialist Skills to deliver evidence-backed Egyptian Arabic marketing strategy.
 metadata:
-  version: 1.1.0
-  status: wave2a-ready
+  version: 1.2.0
+  status: wave2b1-ready
   language: Egyptian Arabic + English marketing terms
   domain: Retail & F&B (B2C)
 ---
@@ -94,18 +94,23 @@ Evidence Package (Step 0)
 | `content-calendar` | تقويم أسبوعي/شهري مصري (`Reels/TikTok/Carousels/Stories/FB Offers/Maps`) بربط إلزامي و`Content Atoms` | `Retail & F&B` | Active (`Wave 2A`) |
 | `production-brief` | موجز حملة موحد يمنع انجراف الرسالة/العرض + `DM/POS Script` + `Shot List` بالمصري + جاهزية `T34` | `Retail & F&B` | Active (`Wave 2A`) |
 
-### ج) `Wave 2B` — خانات التوسع المؤجلة (`Deferred Slots`)
+### ج) `Wave 2B-1` — الحلقة التشغيلية والتعلّم (`Execution & Learning Loop` — **Active**)
+| المهارة | الدور باختصار | النطاق | الحالة |
+|---|---|---|---|
+| `marketing-plan` | خطة `90` يوماً (`Weeks 1–12` + `AARRR`) + `Campaign Contract` + `RACI` مبسّط + جاهزية `T34` | `Retail & F&B` | Active (`Wave 2B-1`) |
+| `performance-analysis` | حساب دقيق + نوافذ مغلقة + فصل الملاحظة عن فرضية السبب + منع `ROAS/CAC` بلا بيانات مطابقة | `Retail & F&B` | Active (`Wave 2B-1`) |
+| `compound-learning` | حلقة `Brief → Draft → Execute → Analyse → Optimise → Compound` + صلاحية وعزل صارم بين العملاء | `Retail & F&B` | Active (`Wave 2B-1`) |
+
+### د) `Wave 2B-2` — خانات التوسع المؤجلة (`Deferred Slots`)
 - `market-research` (اتجاهات السوق والقطاع وموسمية مصر خارج `market-sizing`)
 - `brand-management` (معمارية البراند وحوكمة الاتساق عبر الفروع)
-- `marketing-plan` (خطة تنفيذية 30/90 يومًا و`AARRR` وتعدد الحملات `T34`)
-- `performance-analysis` (قراءة الأداء بالنوافذ الزمنية المغلقة وتشخيص القمع)
-- `compound-learning` (حلقة `BDEAO + Compound` وسجل الدروس المؤرّخ)
 - `retail-and-store-growth` (`Local Store Marketing`, `Footfall`, `Repeat Visits`, `Promotional Mechanics`)
+- **هجرة وتوطين مهارات `Wing 3`** (نسخ إعلاني/هوكات/مونتاج/استراتيجية فيديو داخل `Agent 2`)
 
-### د) مهارة اختيارية عند اللزوم فقط (`Optional — On-Demand Only`)
+### هـ) مهارة اختيارية عند اللزوم فقط (`Optional — On-Demand Only`)
 - **`market-sizing`:** **ليست `Core`** — تُستدعى **فقط** عند دراسة **افتتاح فرع جديد** أو **دخول محافظة/مدينة جديدة**. يُمنع تشغيلها تلقائياً في التحليل الشهري لعميل أو مطعم قائم.
 
-### هـ) المستبعد نهائياً من النطاق (`Explicitly Excluded`)
+### و) المستبعد نهائياً من النطاق (`Explicitly Excluded`)
 - **`Paid Ads Execution`** (إدارة الحملات والميزانيات والمزايدات مباشرة على المنصات الإعلانية).
 - **`Email Automation`** (سلاسل وأتمتة البريد الإلكتروني).
 - **`scayver/marketing-skills`** (مستبعد نهائياً ولا يُسحب منه أي نص أو هيكل).
