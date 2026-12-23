@@ -17,9 +17,9 @@ metadata:
 ## المدخلات (Inputs)
 - مخرجات **`customer-research`**: الـ `Themes`، `Counterevidence`، `B2C Personas` المبدئية، و`Research Gaps`.
 - من **`Evidence Package`**:
-  - `menu_items` (فردي `servings=1` مقابل كومبو/تشارك `is_combo=true, servings>=2` ونطاق الأسعار)
-  - `brand_dna.offers_log` و`meta_ads` (أنواع العروض المرصودة: فردي، دويتو، عائلي، أكيلة، إلخ)
-  - `google_maps_data` (نطاق الفرع الجغرافي، صالة/دليفري إن ذُكرت)
+  - `menu_items` / كتالوج التشكيلة والمقاسات (للمطاعم: فردي `servings=1` مقابل كومبو/تشارك `is_combo=true, servings>=2`؛ وللملابس/الريتيل: قطعة فردية مقابل طقم/باقة ومقاسات/مواسم)
+  - `brand_dna.offers_log` و`meta_ads` (أنواع العروض المرصودة: فردي، دويتو، عائلي، أكيلة، أو عروض موسمية/قطع مختارة)
+  - `google_maps_data` (نطاق الفرع الجغرافي، وقنوات صالة/دليفري أو فرع/شحن و`DM` إن ذُكرت)
   - `brand.governorate` و`market_role` (`local_battlefield` vs `inspiration_lab`).
 
 ## خطوات العمل والمنهجية
@@ -29,8 +29,8 @@ metadata:
 - **القرار اللي التقسيم هيغيّره:** (تصميم عرض / اختيار قناة / رسالة محتوى / استهداف جغرافي). إذا كانت المجموعة لا تغيّر أي قرار عملي، تُصنَّف **`Analytical Cut`** وليس **`Operating Segment`**.
 - **الوحدة (`B2C Unit`):** افصل بوضوح بين:
   - **المستفيد/الآكل/المرتدي (`Individual` / `Household` / `Friend Group`)**
-  - **المناسبة (`Occasion`):** خروجة صالة (`Dine-in`) مقابل طلب سريع (`Takeaway`) مقابل دليفري بيت/شغل (`Delivery`) مقابل مناسبة/عيد/ويك إند
-  - **المعاملة (`Transaction / Basket`):** وجبة/قطعة فردية vs سلة عائلية أو عرض مشاركة (`Combo / Bundle`)
+  - **المناسبة (`Occasion`):** للمطاعم: خروجة صالة (`Dine-in`) مقابل طلب سريع (`Takeaway`) مقابل دليفري بيت/شغل (`Delivery`)؛ وللملابس/الريتيل: زيارة فرع مقابل شحن/`DM` مقابل مناسبة/موسم/ويك إند
+  - **المعاملة (`Transaction / Basket`):** وجبة/قطعة فردية vs سلة عائلية أو عرض مشاركة (`Combo / Bundle`) أو طقم/باقة ملابس
   - **الحساسية السعرية (`Price Sensitivity`):** الباحث عن أرخص صفقة/خصم vs القيمة مقابل السعر vs الجودة والتجربة
   - **النطاق الجغرافي (`Catchment Area`):** نفس الحي/الشارع/المدينة (مثل الإسماعيلية فقط لـ `local_battlefield`).
 
@@ -48,7 +48,7 @@ Decision → Observable B2C Condition → Segment Rule → Evidence (`source` + 
 1. جدول **B2C Segments** (2–4 شرائح كحد أقصى؛ لو الأدلة ضعيفة يُكتفى بشريحة أساسية + فرضية شريحة ثانية للتأكيد):
    `| Segment | Unit & Occasion | Price / Basket Signal | Evidence Status | Differentiated Action | Exclusion |`
 2. قائمة **`Analytical Cuts`** (ملاحظات غير جاهزة كشريحة تشغيلية).
-3. قائمة الأسئلة المطلوبة من العميل/مبيعات الكاشير لتأكيد الشرائح (مثل نسبة الصالة vs الدليفري ومتوسط الفاتورة الفعلي).
+3. قائمة الأسئلة المطلوبة من العميل/مبيعات الكاشير لتأكيد الشرائح (مثل نسبة الصالة vs الدليفري أو الفرع vs الشحن/`DM`، ومتوسط الفاتورة/سلة الشراء الفعلي).
 
 ## القيود والأدلة (Evidence & Limitations Rules)
 - ممنوع استخدام مصطلحات B2B (`firmographics`, `buying committee`, `seats`, `arr/acv`).
