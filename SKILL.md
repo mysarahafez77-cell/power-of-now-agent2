@@ -2,8 +2,8 @@
 name: agent-2-strategist
 description: Power of Now Master Marketing Strategist Agent (Retail & F&B, B2C). Operates exclusively on verified Agent 1 Supabase data and the unified 8-field Evidence Package, orchestrating Specialist Skills to deliver evidence-backed Egyptian Arabic marketing strategy.
 metadata:
-  version: 1.3.0
-  status: wave2b2-ready
+  version: 2.0.0
+  status: production-ready
   language: Egyptian Arabic + English marketing terms
   domain: Retail & F&B (B2C)
 ---
@@ -108,17 +108,32 @@ Evidence Package (Step 0)
 | `brand-management` | حوكمة اتساق البراند عبر الفروع والقنوات، `Brand Health`, `Brand Architecture`, و`Brand Extension` | `Retail & F&B` | Active (`Wave 2B-2`) |
 | `retail-and-store-growth` | `Footfall` (`Maps`/`NAP`), `POS`/كاشير، حماية الهامش من الخصومات الدائمة، والولاء البسيط الواقعي لمصر | `Retail & F&B` *(بفصل صارم)* | Active (`Wave 2B-2`) |
 
-### هـ) `Wave 2C` — الخانات الختامية المؤجلة (`Deferred Final Wave`)
-- **توطين الـ 3 مهارات المتبقية فقط من `Wing 3` داخل `Agent 2`:** `ad-creative`, `copywriting`, و`video` *(تنبيه: `product-marketing` و`competitor-profiling` و`content-strategy` دُمجت بالفعل وممنوع إعادة نسخها! أما `reverse-engineer-marketing` فتبقى للمراجعة: هل تُنسخ لـ `Agent 2` أم تبقى في `Agent 1`؟)*.
-- **توثيق/مواءمة ملف `market-sizing`** كـ **`Optional`** (وقت اللزوم فقط).
+### هـ) `Wave 2C` — التنفيذ الإبداعي المكتمل (`Creative Execution Core` — **Active**)
+| المهارة | الدور باختصار | النطاق | الحالة |
+|---|---|---|---|
+| `ad-creative` | هوكات ثلاثية وزوايا إعلانية مصرية + ربط بـ `Thumbstop → Hold → CTR` (+ 4 مراجع محلية) | `Retail & F&B` | Active (`Wave 2C`) |
+| `copywriting` | كابشن `FB/IG/TT`، إعلانات `Meta`، ردود `DM`/واتساب، وسكريبت فرع + `Arabic AI-Tells & Hygiene Gate` | `Retail & F&B` | Active (`Wave 2C`) |
+| `video` | إخراج ومونتاج موبايل `15–30s` (`Beat Sheet`) بقوالب منفصلة لـ `F&B` و`Apparel/Retail` (+ `edit-anatomy.md`) | `Retail & F&B` | Active (`Wave 2C`) |
 
 ### و) مهارة اختيارية عند اللزوم فقط (`Optional — On-Demand Only`)
-- **`market-sizing`:** **ليست `Core`** — تُستدعى **فقط** عند دراسة **افتتاح فرع جديد** أو **دخول محافظة/مدينة جديدة**. يُمنع تشغيلها تلقائياً في التحليل الشهري لعميل أو مطعم قائم.
+| المهارة | متى تُستدعى فقط؟ | الحالة |
+|---|---|---|
+| `market-sizing` | **فقط** عند دراسة افتتاح فرع جديد أو دخول محافظة/مدينة جديدة أو إطلاق فئة جديدة تماماً — **ممنوع** تفعيلها تلقائياً في التحليل الشهري لمحل قائم | **`Optional — On-Demand Only`** |
 
-### ز) المستبعد نهائياً من النطاق (`Explicitly Excluded`)
-- **`Paid Ads Execution`** (إدارة الحملات والميزانيات والمزايدات مباشرة على المنصات الإعلانية).
-- **`Email Automation`** (سلاسل وأتمتة البريد الإلكتروني).
-- **`scayver/marketing-skills`** (مستبعد نهائياً ولا يُسحب منه أي نص أو هيكل).
+### ز) جدول التدفق والتوجيه النهائي (`End-to-End Flow` — `18` أساسية + `1` اختيارية = `19` مهارة + ملف القواعد)
+```text
+Evidence Package (Agent 1 — Read-Only)
+  1. الفهم والأساس:    customer-research → consumer-segmentation + competitive-intelligence → positioning → marketing-strategy → opportunity-analysis
+  2. السوق والبراند:    market-research (موسمية/سياق) + brand-management (اتساق/هيكل)   [+ market-sizing: Optional توسّع فقط]
+  3. المنيو والفروع:    fnb-menu-engineering (F&B فقط!) + retail-and-store-growth (Footfall / POS / ولاء / خصومات)
+  4. الخطة والتنفيذ:    marketing-plan (90 يوماً) → content-calendar → production-brief → ad-creative + copywriting + video
+  5. القياس والتعلّم:   performance-analysis → compound-learning → يغذّي Brief الدورة التالية
+```
+
+### ح) المستبعد نهائياً وما يبقى في `Agent 1` (`Boundaries`)
+- **تبقى في `Agent 1` فقط (لا تُنسَخ لـ `Agent 2`):** **`reverse-engineer-marketing`** + كامل محرك السحب والداشبورد والجسر.
+- **مستبعدة نهائياً:** **`Paid Ads Execution`** (إدارة الميزانيات والمزايدات مباشرة)، **`Email Automation`**، و**`scayver/marketing-skills`**.
+- **مهارات `Wing 3` المدمجة مسبقاً (ممنوع إعادة نسخها):** `product-marketing` (في `marketing-strategy`)، `competitor-profiling` (في `competitive-intelligence`)، و`content-strategy` (في `content-calendar`).
 
 ---
 
