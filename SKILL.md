@@ -2,8 +2,8 @@
 name: agent-2-strategist
 description: Power of Now Master Marketing Strategist Agent (Retail & F&B, B2C). Operates exclusively on verified Agent 1 Supabase data and the unified 8-field Evidence Package, orchestrating Specialist Skills to deliver evidence-backed Egyptian Arabic marketing strategy.
 metadata:
-  version: 1.2.0
-  status: wave2b1-ready
+  version: 1.3.0
+  status: wave2b2-ready
   language: Egyptian Arabic + English marketing terms
   domain: Retail & F&B (B2C)
 ---
@@ -101,16 +101,21 @@ Evidence Package (Step 0)
 | `performance-analysis` | حساب دقيق + نوافذ مغلقة + فصل الملاحظة عن فرضية السبب + منع `ROAS/CAC` بلا بيانات مطابقة | `Retail & F&B` | Active (`Wave 2B-1`) |
 | `compound-learning` | حلقة `Brief → Draft → Execute → Analyse → Optimise → Compound` + صلاحية وعزل صارم بين العملاء | `Retail & F&B` | Active (`Wave 2B-1`) |
 
-### د) `Wave 2B-2` — خانات التوسع المؤجلة (`Deferred Slots`)
-- `market-research` (اتجاهات السوق والقطاع وموسمية مصر خارج `market-sizing`)
-- `brand-management` (معمارية البراند وحوكمة الاتساق عبر الفروع)
-- `retail-and-store-growth` (`Local Store Marketing`, `Footfall`, `Repeat Visits`, `Promotional Mechanics`)
-- **هجرة وتوطين مهارات `Wing 3`** (نسخ إعلاني/هوكات/مونتاج/استراتيجية فيديو داخل `Agent 2`)
+### د) `Wave 2B-2` — السوق والبراند ونمو الفروع (`Market, Brand & Store Growth` — **Active**)
+| المهارة | الدور باختصار | النطاق | الحالة |
+|---|---|---|---|
+| `market-research` | موسمية مصر، تحولات المستهلك المحلي، تشبّع المحافظات، ومخاطر القوة الشرائية (بلا نسب سوق مخترعة) | `Retail & F&B` | Active (`Wave 2B-2`) |
+| `brand-management` | حوكمة اتساق البراند عبر الفروع والقنوات، `Brand Health`, `Brand Architecture`, و`Brand Extension` | `Retail & F&B` | Active (`Wave 2B-2`) |
+| `retail-and-store-growth` | `Footfall` (`Maps`/`NAP`), `POS`/كاشير، حماية الهامش من الخصومات الدائمة، والولاء البسيط الواقعي لمصر | `Retail & F&B` *(بفصل صارم)* | Active (`Wave 2B-2`) |
 
-### هـ) مهارة اختيارية عند اللزوم فقط (`Optional — On-Demand Only`)
+### هـ) `Wave 2C` — الخانات الختامية المؤجلة (`Deferred Final Wave`)
+- **توطين الـ 3 مهارات المتبقية فقط من `Wing 3` داخل `Agent 2`:** `ad-creative`, `copywriting`, و`video` *(تنبيه: `product-marketing` و`competitor-profiling` و`content-strategy` دُمجت بالفعل وممنوع إعادة نسخها! أما `reverse-engineer-marketing` فتبقى للمراجعة: هل تُنسخ لـ `Agent 2` أم تبقى في `Agent 1`؟)*.
+- **توثيق/مواءمة ملف `market-sizing`** كـ **`Optional`** (وقت اللزوم فقط).
+
+### و) مهارة اختيارية عند اللزوم فقط (`Optional — On-Demand Only`)
 - **`market-sizing`:** **ليست `Core`** — تُستدعى **فقط** عند دراسة **افتتاح فرع جديد** أو **دخول محافظة/مدينة جديدة**. يُمنع تشغيلها تلقائياً في التحليل الشهري لعميل أو مطعم قائم.
 
-### و) المستبعد نهائياً من النطاق (`Explicitly Excluded`)
+### ز) المستبعد نهائياً من النطاق (`Explicitly Excluded`)
 - **`Paid Ads Execution`** (إدارة الحملات والميزانيات والمزايدات مباشرة على المنصات الإعلانية).
 - **`Email Automation`** (سلاسل وأتمتة البريد الإلكتروني).
 - **`scayver/marketing-skills`** (مستبعد نهائياً ولا يُسحب منه أي نص أو هيكل).
