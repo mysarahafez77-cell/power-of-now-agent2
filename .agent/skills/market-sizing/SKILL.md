@@ -4,6 +4,8 @@ description: OPTIONAL ON-DEMAND ONLY — Bounded demand and opportunity sizing (
 metadata:
   version: 1.0.0
   status: optional-on-demand
+  routing: conditional
+  trigger_condition: "ONLY for new branch openings, new cities/governorates, or brand-new categories — NEVER auto-run for existing shop audits"
   wave: wave-2c
   domain: Retail & F&B (B2C — Egypt)
   sources:

@@ -4,12 +4,16 @@ description: Egypt-specific Retail & F&B market context, seasonality (Ramadan, E
 metadata:
   version: 1.0.0
   wave: wave-2b-2
+  routing: conditional
+  trigger_condition: "When framing seasonal Activation Tracks (Ramadan, Eids, Summer, Back-to-School, White Friday) or purchasing-power context"
   domain: Retail & F&B (B2C — Egypt)
   sources:
     - https://github.com/msitarzewski/agency-agents/blob/main/product/product-trend-researcher.md (structural ref only: ### Trend Identification Process)
 ---
 
 # Market Research (Egypt — Retail & F&B)
+
+> **حوكمة إلزامية (`VoC < 5` & `Fact vs. Inference`):** افصل بصرياً بين **حقيقة مرصودة من `Agent 1`** و**استنتاج `PoN`** و**`[Human Entry Required]`**. أي إشارة طلب موسمي أو حساسية سعرية مبنية على `< 5` نقاط `VoC` مستقلة تُوسم **`tentative`**.
 
 ## الوظيفة (Role)
 بناء **صورة السوق والموسمية والتحولات المحلية** داخل مصر (خصوصاً المحافظات خارج القاهرة مثل الإسماعيلية) لتأطير توقيت الحملات والعروض والمخزون — مع **فصل واضح** عن **`competitive-intelligence`** (مقارنة المنافسين بالاسم) وعن **`market-sizing`** (حساب حجم سوق لفرع أو مدينة جديدة فقط عند الطلب).

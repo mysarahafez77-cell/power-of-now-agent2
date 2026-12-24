@@ -4,6 +4,8 @@ description: Evidence-bounded performance review skill for Egyptian Retail & F&B
 metadata:
   version: 1.0.0
   wave: wave-2b-1
+  routing: conditional
+  trigger_condition: "When historical brand_snapshots or client-provided ad spend/sales/message metrics are available for review"
   domain: Retail & F&B (B2C — Egypt)
   sources:
     - https://github.com/coreyhaines31/marketingskills/blob/main/skills/analytics/SKILL.md
@@ -49,7 +51,14 @@ metadata:
   - `Convert` (رسائل بدون بيع/زيارة) ← المشكلة في الاحتكاك بعد الضغط (رد `DM`/تليفون، توفر المقاس، ساعات العمل، أو تطابق العرض).
 - **مراجعة الكرييتف الشهرية (`Monthly Retro` — مستوحى من `creative-roadmap`):** قيّم **الفكرة/الزاوية (`Concept`)** لا الفيديو الواحد فقط؛ وافصل بين `Winners`، `Losers`، و`Metric Wins` (فيديو حقق مؤشر واحد قوي لكنه ناقص إشارة التحويل).
 
-### 5. تحويل الأرقام إلى قرار محدود (`Decision States`)
+### 5. تشخيص الإعلانات الممولة وضبط الميزانية (`Paid Ads Diagnostics` — مكيّف من `meta-decision-system` و`ads-incrementality-check`)
+عند توفر أرقام حملة ممولة من العميل (مع منع أي تعديل مباشر على الإعلانات الحية بدون إذن بشري):
+- **سقف عدد الإعلانات (`Ad-Count Ceiling`):**
+  `الحد الأقصى للإعلانات = (الميزانية اليومية × 14) ÷ (2 × تكلفة الرسالة/الطلب المستهدفة)` — لمنع تشتيت الميزانية الصغيرة على إعلانات كثيرة بلا قراءة عادلة.
+- **فصل الميزانية (`Testing ~20% / Scaling ~80%`):** لا تضع فكرة إعلانية جديدة مع إعلانات مثبتة داخل نفس الـ CBO لأن الفائز سيخنق الاختبار؛ خصّص **`~20%`** للاختبار و**`~80%`** للنسخ الفائزة فقط.
+- **اختبار الأثر الحقيقي (`Incrementality Check`):** أرقام تحويلات المنصة (Meta) هي **"ادعاء المنصة"** وليست الدليل النهائي؛ قارنها دائماً بسجل الطلبات/الرسائل الفعلي عند العميل قبل رفع الميزانية. (أي قرار `Pause Test` يتطلب موافقة المالك الصريحة).
+
+### 6. تحويل الأرقام إلى قرار محدود (`Decision States`)
 كل نتيجة تنتهي بقرار واحد من: **`continue` | `iterate` | `investigate` | `pause` | `defer` | `stop`** — مربوطاً بالهدف المعلَن في `Campaign Contract` ومحدّداً بالمقايضة الواضحة.
 
 ## المخرجات (`Outputs`)

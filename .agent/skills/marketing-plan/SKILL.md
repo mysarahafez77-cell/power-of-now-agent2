@@ -4,6 +4,8 @@ description: Builds a lean, executable 90-day / 12-week AARRR marketing plan for
 metadata:
   version: 1.0.0
   wave: wave-2b-1
+  routing: conditional
+  trigger_condition: "When converting approved Wave 1 strategy into a Master Campaign Card, Sub-Campaigns, Activation Tracks, or DRASCI plan"
   domain: Retail & F&B (B2C — Egypt)
   sources:
     - https://github.com/sushpadhye6789/retail-marketing-skills/blob/main/skills/marketing-plan/SKILL.md
@@ -28,44 +30,38 @@ metadata:
 2. **`Phase 2 — REVIEW` (مسودة وتأكيد مع المالك):** اعرض كل قسم للمراجعة والاعتماد البشري (`Approve / Adjust / Defer`)؛ **لا يُعتمد أي هدف أو ميزانية تلقائياً**.
 3. **`Phase 3 — FINALIZE` (إصدار موثّق ومؤرَّخ):** جمّع النسخة النهائية برقم إصدار (`v1`, `v2`, ...) دون مسح النسخ المؤكدة السابقة.
 
-### 2. هيكل الـ `13` قسماً المضغوط للسوق المصري (`13-Section Plan Structure`)
-مأخوذ من `marketing-plan/SKILL.md` ومضغوط بحيث يخدم محل/مطعم مصري صغير (مش شركة SaaS بتمويل VC):
-1. **`Executive Summary`:** 3 رهانات كبيرة + أولويات `90` يوماً + النتيجة المتوقعة (أو `unavailable` للأرقام المالية الناقصة).
-2. **`Strategic Frame`:** الفئة، التموضع، الشرائح، صوت البراند، وفحص جودة السوق (`Size × Frequency`).
-3. **`Current State`:** الفريق الحالي، القنوات المثبتة فعلاً، ما تم بالفعل، وما هو متعطّل (`gaps / hygiene`).
-4. **`Acquisition`:** كيف يسمع العميل المحلي بالبراند لأول مرة (`Reels`, `TikTok` إن ثبت، `Google Maps`, إعلانات `Meta` عند توفر ميزانية).
-5. **`Activation`:** أول تجربة تحويل فعلية (وضوح السعر والمقاس/المكونات، سرعة رد `DM`/التليفون، دقة رابط الطلب أو العنوان).
-6. **`Retention`:** تكرار الزيارة أو الطلب (جودة التجربة، تذكير موسمي/ويك إند، متابعة شكاوى — بدون افتراض `Email Automation`).
-7. **`Referral`:** ترشيح الصحاب والعائلة (`UGC` محلي، عروض شلة/مشاركة، تقييمات Google Maps حقيقية).
-8. **`Revenue`:** هيكلة السعر والكومبو/الـ Add-ons أو باقات الملابس (مع بوابة الهوامش — `unavailable` لو التكلفة غير متوفرة).
-9. **`90-Day Roadmap` (`Weeks 1–12`):**
-   - `Weeks 1–2 (Unblock)`: قفل فجوات الثقة والبيانات والنظافة (`opening_hours`, أخطاء الغلاف/الكابشن، استكمال `client_briefs`).
-   - `Weeks 3–4 (Foundation)`: تثبيت القالب الأسبوعي للمحتوى وسكريبت الرد في `DM`/التليفون واختبار عرض بطل واحد.
-   - `Weeks 5–8 (Velocity)`: تكرار الصيغ الفائزة (`Content Atoms`) وربط الإعلانات بعد ثبوت التحقق والقياس.
-   - `Weeks 9–12 (Compound)`: مراجعة الأداء، توثيق الدروس في `compound-learning`، وتحديد خطة الربع القادم.
-10. **`Quarterly / 6–12 Month Outlook`:** معالم توسّع **مشروطة** بتوافر رأس المال والبيانات (بدل لغة جولات التمويل الاستثمارية).
-11. **`Operating Stack` (`T34` Ready):** خريطة المهارات والقنوات المطلوبة + حقول ربط **`public.brand_campaigns`** (`campaign_id`, `status`, `dates`, `owner`, `parent_plan_version`).
-12. **`Idea Bank` (`Now / Later / Skip`):** فصل ما سنفعله الآن عما نؤجله أو نرفضه صراحةً مع السبب.
-13. **`Measurement, Simplified RACI & Open Decisions`:** مؤشر الشمال (`North-Star`)، جدول **`RACI` مبسّط (صاحب المحل / الفريق الميداني / الوكالة)**، وقائمة القرارات المعلّقة (`budget`, `margin`, `stock/capacity`).
+### 2. قالب **`Master Campaign Card`** المبسّط (`8` كتل بدلاً من `13` قسماً)
+مضغوط ليخدم المحلات والمطاعم الصغيرة في مصر ويغذّي الداشبورد مباشرةً:
+1. **بيانات المشروع:** `Campaign Name` / `Owner` / `Markets` / `Start & End Date` / `Agency Lead = Power of Now` / `Sign off`.
+2. **`Sub-Campaigns` المرتبطة:** الاسم | الدور | المرحلة في القمع | `Impact / Effort` | وسم `Phase 1: Entry-Wedge Z` مقابل `Phase 2: توسّع لاحق` | وسم `ANSOFF` اختياري *(الافتراضي: `Market Penetration`)*.
+3. **الأهداف:** التجارية (`Business Objectives`) + التسويقية المرتّبة (`Ranked Marketing Objectives`).
+4. **المحددات الإلزامية (`Mandatories`):** `T's & C's` / `Product Specs` / `Legal Notes` / `Other`.
+5. **المخرجات الرئيسية (`Key Deliverables`):** `Creative Strategy & Approach` + `Media Strategy & Flow Plan`.
+6. **الجدول الزمني والميزانية (`Timeline & Reverts`):** `1st Revert` / `2nd Revert` / `Sign off` (`Week 1..4` أو تواريخ بشرية) + ميزانيات `Creative / Media / إضافي` ← **`[Human Entry Required]`**.
+7. **مؤشرات الأداء (`KPIs`):** `Baseline` (من `Agent 1`) ← طريقة القياس ← `Target` (`[Human Entry Required]`) + `North Star Metric` + `Scoring System`.
+8. **خريطة التفعيل (`Activation Tracks`):** فصل صريح بين **`Tentpole`** (حملة قصة وموسم: رمضان، العيدين، الصيف، العودة للمدارس، بلاك/وايت فرايدي) و**`Promo`** (خصم/تصفية/عرض محدد بوقت) + ربطها بـ **`3-Phase Content Cards`** (`Trigger → Engagement → Influence/Conversion`).
 
 ### 3. تجميد عقد الحملة المفردة (`Freeze The Campaign Contract` — من `JaredYin`)
-عند تخطيط أي حملة منفردة داخل الـ `90` يوماً، ثبّت:
-- القرار والمالك، التواريخ المحدّدة، الشريحة وموقف الشراء، العرض وشروطه بالظبط، القناة ودورها (`Discovery / Proof / Conversion`)، نقطة الدخول (`Branch / Phone / DM / Verified Link`)، قاعدة التوقف أو التعديل (`Stop / Kill Criterion`)، وتاريخ مراجعة النتائج (`Postmortem`).
-- **قاعدة منع المقاييس الوهمية:** عدد البوستات أو المتابعين ليس هدف الحملة النهائي؛ اربط كل نشاط بأقرب خطوة قيمة حقيقية متاحة (مكالمة / رسالة سعر جادة / زيارة فرع / طلب مسجّل).
+عند تخطيط أي حملة منفردة، ثبّت: القرار والمالك، التواريخ المحدّدة، الشريحة وموقف الشراء، العرض وشروطه بالظبط، القناة ودورها، نقطة الدخول (`Branch / Phone / DM / WhatsApp / Verified Link`)، قاعدة التوقف (`Stop / Kill Criterion`)، وتاريخ مراجعة النتائج (`Postmortem`).
 
-### 4. جدول **`RACI` المبسّط** للسوق المصري
-| النشاط | صاحب المحل (`Owner`) | فريق الفرع/التشغيل | الوكالة (`Power of Now`) |
+### 4. جدول **`DRASCI` المبسّط + `Team Roster`** (بدلاً من `Agency 1..4`)
+*(قاعدة صارمة: حرف **`A`** واحد فقط لكل صف)*:
+| النشاط | العميل (`Client`) | الوكالة (`Power of Now`) | اختياري (`Shooter / Media Buyer`) |
 |---|---|---|---|
-| تأكيد الأسعار والهوامش والمخزون/`opening_hours` | **`A / R`** | `C` | `I` |
-| صياغة الاستراتيجية والتقويم والموجزات (`Briefs`) | **`A`** | `I` | **`R`** |
-| تصوير موبايل ميداني بالموقع | `A` | **`R`** (أو مع الوكالة) | `C` |
-| الرد على `DM`/التليفون وتنفيذ الطلب/الفرع | `A` | **`R`** | `C` (سكريبت) |
-| تحليل النتائج وتحديث سجل التعلّم | `I / A` | `C` | **`R`** |
+| `Briefing` | **`A / C`** | **`R`** | `I` |
+| `Budget allocation` | **`A / R`** | `C` | `I` |
+| `Media Strategy` | `A` | **`R`** | `C` |
+| `Media & Channel Selection (incl. Influencers)` | `A` | **`R`** | `C` |
+| `Digital Strategy` | `A` | **`R`** | `I` |
+| `Digital Channel Selection` | `A` | **`R`** | `I` |
+| `Content Calendar sign off` | **`A`** | **`R`** | `I` |
+
+**`Team Roster` مبسّط:** `Name | Role` (يُملأ بشرياً: **`[Human Entry Required]`**).
 
 ## المخرجات (`Outputs`)
-1. مسودة **خطة `90` يوماً (`Weeks 1–12`)** بصيغة الـ `13` قسماً المضغوطة (موسومة `v1 — draft_for_client_confirmation`).
-2. **عقد حملة مفردة (`Campaign Contract`)** جاهز للربط مع `production-brief` و`public.brand_campaigns` (`T34`).
-3. **جدول `RACI` مبسّط** + **قائمة القرارات المفتوحة (`Open Decisions`)** (الميزانية، الهوامش، القنوات غير المتحققة).
+1. **`Master Campaign Card`** (الـ `8` كتل شاملة `Sub-Campaigns` وفصل `Tentpole / Promo` — موسومة `draft_for_client_confirmation`).
+2. **عقد حملة مفردة (`Campaign Contract`)** جاهز للربط مع `production-brief` و`3-Phase Content Cards`.
+3. **جدول `DRASCI` المبسّط + `Team Roster`** + قائمة القرارات المفتوحة (`[Human Entry Required]`: الميزانية، الهوامش، `Targets`).
 
 ## القيود والأدلة (`Evidence & Limitations Rules`)
 - **لا تفترض قنوات غير مثبتة:** ممنوع إدراج `Email Automation` أو `Online Store` أو تطبيقات توصيل (مثل `Talabat`) كمهام تنفيذية فعلية قبل التحقق من وجودها وموافقة العميل.

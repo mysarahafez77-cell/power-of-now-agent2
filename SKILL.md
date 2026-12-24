@@ -110,27 +110,29 @@ Evidence Package (Step 0)
 | `brand-management` | حوكمة اتساق البراند عبر الفروع والقنوات، `Brand Health`, `Brand Architecture`, و`Brand Extension` | `Retail & F&B` | Active (`Wave 2B-2`) |
 | `retail-and-store-growth` | `Footfall` (`Maps`/`NAP`), `POS`/كاشير، حماية الهامش من الخصومات الدائمة، والولاء البسيط الواقعي لمصر | `Retail & F&B` *(بفصل صارم)* | Active (`Wave 2B-2`) |
 
-### هـ) `Wave 2C` — التنفيذ الإبداعي المكتمل (`Creative Execution Core` — **Active**)
+### هـ) `Wave 2C` — التنفيذ الإبداعي والمبيعات (`Creative & Sales Execution Core` — **Conditional**)
 | المهارة | الدور باختصار | النطاق | الحالة |
 |---|---|---|---|
-| `ad-creative` | هوكات ثلاثية وزوايا إعلانية مصرية + ربط بـ `Thumbstop → Hold → CTR` (+ 4 مراجع محلية) | `Retail & F&B` | Active (`Wave 2C`) |
-| `copywriting` | كابشن `FB/IG/TT`، إعلانات `Meta`، ردود `DM`/واتساب، وسكريبت فرع + `Arabic AI-Tells & Hygiene Gate` | `Retail & F&B` | Active (`Wave 2C`) |
-| `video` | إخراج ومونتاج موبايل `15–30s` (`Beat Sheet`) بقوالب منفصلة لـ `F&B` و`Apparel/Retail` (+ `edit-anatomy.md`) | `Retail & F&B` | Active (`Wave 2C`) |
+| `ad-creative` | هوكات ثلاثية وزوايا إعلانية مصرية + ربط بـ `Thumbstop → Hold → CTR` (+ 4 مراجع محلية) | `Retail & F&B` | Conditional (`Wave 2C`) |
+| `copywriting` | كابشن `FB/IG/TT`، إعلانات `Meta`، ردود `DM`/واتساب، `First Screen Check` + `Speed-to-Lead` + `Arabic AI-Tells Gate` | `Retail & F&B` | Conditional (`Wave 2C`) |
+| `video` | إخراج ومونتاج موبايل `15–30s` (`Beat Sheet` + ملكية `Shot List` الوحيدة) بقوالب منفصلة لـ `F&B` و`Apparel/Retail` | `Retail & F&B` | Conditional (`Wave 2C`) |
+| `sales-enablement` | حقيبة البيع (`Pitch-the-Fix` واتساب، `5-Step Objection Table`، قوس الـ 6 شرائح، وأسئلة `Discovery/WTP`) بـ `Entry-Wedge Z Only` | `Agency → Client` | Conditional (`Wave 2C`) |
 
 ### و) مهارة اختيارية عند اللزوم فقط (`Optional — On-Demand Only`)
 | المهارة | متى تُستدعى فقط؟ | الحالة |
 |---|---|---|
 | `market-sizing` | **فقط** عند دراسة افتتاح فرع جديد أو دخول محافظة/مدينة جديدة أو إطلاق فئة جديدة تماماً — **ممنوع** تفعيلها تلقائياً في التحليل الشهري لمحل قائم | **`Optional — On-Demand Only`** |
 
-### ز) جدول التدفق والتوجيه النهائي (`End-to-End Flow` — `18` أساسية + `1` اختيارية = `19` مهارة + ملف القواعد)
+### ز) جدول التدفق والتوجيه النهائي (`End-to-End Flow` — `6` أساسية + `14` `Conditional` = `20` مهارة + ملف القواعد)
 ```text
-Evidence Package (Agent 1 — Read-Only)
-  1. الفهم والأساس:    customer-research → consumer-segmentation + competitive-intelligence → positioning → marketing-strategy → opportunity-analysis
-  2. السوق والبراند:    market-research (موسمية/سياق) + brand-management (اتساق/هيكل)   [+ market-sizing: Optional توسّع فقط]
-  3. المنيو والفروع:    fnb-menu-engineering (F&B فقط!) + retail-and-store-growth (Footfall / POS / ولاء / خصومات)
-  4. الخطة والتنفيذ:    marketing-plan (90 يوماً) → content-calendar → production-brief → ad-creative + copywriting + video
-  5. القياس والتعلّم:   performance-analysis → compound-learning → يغذّي Brief الدورة التالية
+Step 0: Evidence Package (Agent 1 — Read-Only) + clients/<brand_slug>/learning_log.json (إذا وُجد)
+  1. الفهم والأساس (Core — 6):   customer-research → consumer-segmentation + competitive-intelligence → positioning (+TOWS) → marketing-strategy → opportunity-analysis (+Impact/Effort)
+  2. السوق والبراند (Conditional): market-research (موسمية/سياق) + brand-management (اتساق/هيكل)   [+ market-sizing: On-Demand للتوسّع فقط]
+  3. المنيو والفروع (Conditional): fnb-menu-engineering (F&B فقط + WTP استكشافي) + retail-and-store-growth (ملكية NAP الوحيدة / POS / ولاء / خصومات)
+  4. الخطة والتنفيذ (Conditional): marketing-plan (Master Campaign Card → Sub-Campaigns + DRASCI) → content-calendar → production-brief → ad-creative + copywriting (+First Screen / Speed-to-Lead) + video (ملكية Shot List الوحيدة) + sales-enablement (Entry-Wedge Z Only)
+  5. القياس والتعلّم (Conditional): performance-analysis (+Ad-Count Ceiling / Incrementality) → compound-learning → يحدّث learning_log.json للـ Brief القادم
 ```
+> **قاعدة التشغيل الشرطي (`Conditional Routing`):** الـ `6` مهارات الأساسية (`Wave 1`) تعمل في كل تحليل استراتيجي كامل؛ أما الـ `14` مهارة المتبقية (`Conditional`) فتُستدعى **فقط عند تحقق `trigger_condition` المذكور في الـ YAML frontmatter الخاص بكل مهارة** لتفادي تضخم السياق.
 
 ### ح) المستبعد نهائياً وما يبقى في `Agent 1` (`Boundaries`)
 - **تبقى في `Agent 1` فقط (لا تُنسَخ لـ `Agent 2`):** **`reverse-engineer-marketing`** + كامل محرك السحب والداشبورد والجسر.

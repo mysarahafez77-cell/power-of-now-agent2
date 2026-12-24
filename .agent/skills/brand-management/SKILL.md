@@ -4,12 +4,18 @@ description: Ongoing brand health tracking, cross-channel/branch consistency gov
 metadata:
   version: 1.0.0
   wave: wave-2b-2
+  routing: conditional
+  trigger_condition: "When auditing cross-channel brand consistency, Brand Architecture, or Brand Extension decisions"
   domain: Retail & F&B (B2C — Egypt)
   sources:
     - https://github.com/sushpadhye6789/retail-marketing-skills/blob/main/skills/brand-management/SKILL.md
 ---
 
 # Brand Management (Retail & F&B — B2C Egypt)
+
+> **حوكمة إلزامية (`VoC < 5` & `Fact vs. Inference`):** افصل بصرياً بين **حقيقة مرصودة من `Agent 1`** و**استنتاج `PoN`** و**`[Human Entry Required]`**. أي حكم على سمعة البراند مبني على `< 5` نقاط `VoC` مستقلة يُوسم **`tentative`**.
+>
+> **فصل الملكية (`NAP`):** تدقيق وتوحيد الاسم والعنوان والرقم (**`NAP`**) و`Google Maps` مملوك حصرياً لمهارة **[`retail-and-store-growth`](../retail-and-store-growth/SKILL.md)**؛ تشير إليه `brand-management` كرابط فقط بدون تكرار الجدول.
 
 > **`Scope note` (حدود عدم التداخل):** مهارتا **`positioning`** و**`marketing-strategy`** تعرّفان تموضع البراند ونبرته وشريحته السعرية **كلقطة تأسيسية** (`Point-in-Time Capture`). أما **`brand-management`** فهي الانضباط المستمر **بين المراجعات**: هل البراند واصل للناس فعلاً زي ما المخطط ليه؟ وهل هو متّسق عبر كل منصة وفرع ونقطة تماس؟ وهل قرار فتح فرع أو خط جديد/شريحة سعرية مختلفة يناسب اسمه الحالي أم يحتاج اسماً جديداً؟ *(تقرأ المخرجَين السابقين ولا تكررهما).*
 

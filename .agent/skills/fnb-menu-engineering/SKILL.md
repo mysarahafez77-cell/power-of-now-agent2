@@ -4,6 +4,8 @@ description: F&B-only menu engineering skill for Egypt (range role adaptation, S
 metadata:
   version: 1.0.0
   wave: wave-2a
+  routing: conditional
+  trigger_condition: "ONLY when brand.macro_sector == 'F&B' and menu/offer optimization is requested"
   domain: F&B Only (B2C — Egypt)
   sources:
     - https://github.com/sushpadhye6789/retail-marketing-skills/blob/main/skills/range-review/SKILL.md
@@ -12,6 +14,8 @@ metadata:
 # F&B Menu Engineering (Egypt — B2C Only)
 
 > **حارس القطاع الصارم (`Sector Guard`):** هذه المهارة مخصّصة **حصرياً** لقطاع المطاعم والأغذية (`macro_sector == "F&B"`). **يُمنع تفعيلها** لبراندات الملابس أو الريتيل أو أي `category` غير غذائي. إذا تسلل أي صنف غير غذائي إلى `menu_items`، يُرفض فوراً ويُسجّل كـ `data_gap` للمراجعة.
+>
+> **حوكمة إلزامية (`VoC < 5` & `Fact vs. Inference`):** افصل بصرياً بين **حقيقة مرصودة من `Agent 1`** و**استنتاج `PoN`** و**`[Human Entry Required]`**. أي تعميم لرد فعل العملاء على صنف أو سعر من أقل من **`5` نقاط `VoC` مستقلة** يُوسم **`tentative`**.
 
 ## الوظيفة (Role)
 تحويل بيانات المنيو والعروض المرصودة من **`Agent 1`** (مع بيانات التكلفة والمبيعات إن وفّرها العميل) إلى قرارات واضحة لهيكلة المنيو: **إيه الأصناف اللي بتجيب رِجل (`Hero`)، وإيه اللي بيحمي الهامش، وإزاي نصمّم الكومبو والـ Add-ons وعروض أوقات الركود (`Dayparting`) بدون حرق السعر الأساسي**.
@@ -57,6 +61,14 @@ metadata:
 ### 5. عروض أوقات الركود (`Dayparting`) بدون حرق السعر الأساسي
 - ابنِ عروضاً **محدّدة بوقت/يوم فقط** (مثل: `Lunch Box` في ساعات ما بعد الظهر أو `Mid-week` للشلل) بدل خصم شامل يعلّم الزبون يستنى التخفيض.
 - اربط كل مقترح `Dayparting` بشرطين قبل التنفيذ: **ساعات العمل الفعلية** (`opening_hours`) و**تأكيد هامش الربح** من العميل.
+
+### 6. استكشاف **`WTP` (`Van Westendorp`)** — داخلي فقط مع المالك
+تُستخدم مع **`Food Cost %`** عند دراسة تسعير صنف بطل أو كومبو جديد:
+1. عند أي سعر يعتبر الزبون الصنف/الكومبو **غالياً جداً** ولن يطلبه؟
+2. عند أي سعر **يشك في جودته أو كميته**؟
+3. عند أي سعر يراه **غالياً لكنه ممكن يجرّبه**؟
+4. عند أي سعر يراه **صفقة لقطة**؟
+- **تحذير `Zero Assumptions`:** هذه الأسئلة **للاستكشاف في اجتماع العميل (`client_briefs`) فقط**. ممنوع اختلاق إجاباتها أو عرض نقاط تقاطع كإثبات لزيادة المبيعات أو الربحية بدون بيانات بيع/اختبار فعلي.
 
 ## المخرجات (`Outputs`)
 1. جدول **تدقيق أدوار المنيو (`Observed Menu Roles`)** يفصل بين `individual / combo / archived_price` + عمود `Matrix Status` (`draft / missing_cost_or_volume` عند غياب التكلفة/المبيعات).

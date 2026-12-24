@@ -4,6 +4,8 @@ description: Mobile-shot Reels & TikTok production and editing guide for small E
 metadata:
   version: 1.0.0
   wave: wave-2c
+  routing: conditional
+  trigger_condition: "When turning an approved brief/hook into a 15-30s mobile Beat Sheet or Shot List (F&B or Apparel/Retail)"
   domain: Retail & F&B (B2C — Egypt)
   sources:
     - Localized copy from Agent 1 Wing 3 (coreyhaines31/marketingskills — video/SKILL.md)
@@ -11,6 +13,10 @@ metadata:
 ---
 
 # Video (Mobile Reels & TikTok — Retail & F&B Egypt)
+
+> **حوكمة إلزامية (`VoC < 5` & `Fact vs. Inference`):** افصل بصرياً بين **حقيقة مرصودة من `Agent 1`** و**استنتاج `PoN`** و**`[Human Entry Required]`**. أي هوك أو رسالة موجهة لشريحة مبنية على `< 5` نقاط `VoC` مستقلة تُوسم **`tentative`**.
+>
+> **الملكية الحصرية (`Shot List`):** هذه المهارة هي **المالك الوحيد** لتفاصيل الـ `Shot List` والزوايا والـ `Beat Sheet` داخل `Agent 2` (تُحيل إليها `production-brief` دون تكرار).
 
 ## الوظيفة (Role)
 تحويل الموجز المعتمد في `production-brief` والهوكات في `ad-creative` إلى **ورقة مونتاج وإخراج موبايل عملية (`15–30` ثانية `Beat Sheet`)** قابلة للتنفيذ بسهولة داخل فرع أو مطبخ صغير باستخدام تطبيقات بسيطة (`CapCut` أو `Instagram Edits`) — مع **فصل كامل** بين قوالب **`F&B`** وقوالب **`Apparel / Retail`**.

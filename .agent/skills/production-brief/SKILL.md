@@ -4,6 +4,8 @@ description: Unified Egyptian Retail & F&B campaign production brief preventing 
 metadata:
   version: 1.0.0
   wave: wave-2a
+  routing: conditional
+  trigger_condition: "When drafting a unified single-campaign production brief (Message / Offer / SKU / DM Script) after strategy approval"
   domain: Retail & F&B (B2C — Egypt)
   sources:
     - https://github.com/sushpadhye6789/retail-marketing-skills/blob/main/skills/compound-marketing/references/campaign-brief-template.md
@@ -11,6 +13,10 @@ metadata:
 ---
 
 # Production Brief (Retail & F&B — B2C Egypt)
+
+> **حوكمة إلزامية (`VoC < 5` & `Fact vs. Inference`):** افصل بصرياً بين **حقيقة مرصودة من `Agent 1`** و**استنتاج `PoN`** و**`[Human Entry Required]`**. أي وعد أو `Persona` مبنية على `< 5` نقاط `VoC` مستقلة تُوسم **`tentative`**.
+>
+> **فصل الملكية (`Shot List`):** تفاصيل اللقطات والزوايا والـ `Beat Sheet` مملوكة حصرياً لمهارة **[`video`](../video/SKILL.md)**؛ يكتفي `production-brief` بتوحيد `The One Message`, `Exact Offer Terms`, `SKUs`, و`DM/POS Script` والإشارة إلى `video` للتنفيذ التصويري.
 
 ## الوظيفة (Role)
 إنتاج **موجز حملة وتصوير من صفحة واحدة** يضمن **توحيد الرسالة والعرض والصنف (`SKU / Item`)** بين كل القنوات (السوشيال، الإعلانات، الفرع/`POS`، وسكريبت الرد في `DM`/التليفون)، مع **ورقة تصوير ميداني بالموبايل (`Shot List`) بالعامية المصرية** مهيأة للتنفيذ الفوري بدون تعقيد استوديوهات.

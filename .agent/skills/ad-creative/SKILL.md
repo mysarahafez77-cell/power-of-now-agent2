@@ -4,6 +4,8 @@ description: Localized Egyptian Retail & F&B ad creative skill (Meta/IG/FB/TikTo
 metadata:
   version: 1.0.0
   wave: wave-2c
+  routing: conditional
+  trigger_condition: "When generating or iterating paid Meta/TikTok ad concepts, 3-part hooks, or creative hypotheses"
   domain: Retail & F&B (B2C — Egypt)
   sources:
     - Localized copy from Agent 1 Wing 3 (coreyhaines31/marketingskills — ad-creative/SKILL.md)
@@ -11,6 +13,8 @@ metadata:
 ---
 
 # Ad Creative (Retail & F&B — B2C Egypt)
+
+> **حوكمة إلزامية (`VoC < 5` & `Fact vs. Inference`):** افصل بصرياً بين **حقيقة مرصودة من `Agent 1`** و**استنتاج `PoN`** و**`[Human Entry Required]`**. أي زاوية إعلانية أو اعتراض مبني على `< 5` نقاط `VoC` مستقلة يُوسم **`tentative`**.
 
 ## الوظيفة (Role)
 كتابة وتقييم **الأفكار والهوكات والنصوص الإعلانية** (`Meta / IG / FB` و`TikTok` عند ثبوت وجوده) لقطاعي **`Retail & F&B`** في مصر بـ **عامية مصرية مباشرة ومقنعة** — مبنية حصرياً على أدلة `Agent 1` ولغة الجمهور الحقيقية، مع **فصل كامل** عن إدارة الميزانيات والمزايدات (`Paid Ads Execution` مستبعدة).

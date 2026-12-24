@@ -4,6 +4,8 @@ description: Closes the BDEAO + Compound loop (Brief -> Draft -> Execute -> Anal
 metadata:
   version: 1.0.0
   wave: wave-2b-1
+  routing: conditional
+  trigger_condition: "Step 0 (read existing brand learning_log.json if present) and post-campaign closeout after performance-analysis"
   domain: Retail & F&B (B2C — Egypt)
   sources:
     - https://github.com/sushpadhye6789/retail-marketing-skills/blob/main/skills/compound-marketing/SKILL.md
@@ -17,9 +19,20 @@ metadata:
 إغلاق حلقة التعلّم التراكمي للوكالة والعميل بحيث **كل حملة أو اختبار أو خطأ تشغيلي يخلي الحملة اللي بعدها تبدأ أذكى مش من الصفر** — مع حفظ مصدر الدليل وحالته وصلاحيته وعزل كل عميل عن الآخر بالكامل (`Client Isolation`).
 
 ## المدخلات (`Inputs`)
+- **ملف الذاكرة المحلي المعزول (خطوة `0` — قراءة إلزامية إن وُجد):** `clients/<brand_slug>/learning_log.json` *(git-ignored — يحمل `brand_id`, `preferences`, `learnings[]` append-only، و`checks[]` yes/no من تعديلات المالك)*. مستلهم من نمط `boringmarketer/boring-marketing-skills — _system/brand-memory.md` (`MIT`).
 - مخرجات **`performance-analysis`** (بما فيها النتائج الإيجابية والسلبية والمحيرة `inconclusive`).
 - الـ **`Campaign Contract`** الأصلي من `marketing-plan` و`production-brief` (الهدف المعلَن وقت البدء، لا تعديله بأثر رجعي!).
-- سجل التعلّم السابق الخاص بنفس الـ `brand_id` (للمراجعة ومنع تكرار الأخطاء أو التناقضات الصامتة).
+- **هيكل `learning_log.json` القياسي:**
+```json
+{
+  "brand_id": "<UUID>",
+  "brand_slug": "<slug>",
+  "preferences": { "banned_words": [], "refused_channels": [], "tone_notes": [] },
+  "learnings": [ { "learning_id": "LRN-BRAND-001", "scope": "client_only", "status": "verified|inferred|inconclusive", "lesson": "", "apply_next_time": "", "review_by": "YYYY-MM-DD" } ],
+  "checks": [ { "check_id": "CHK-001", "rule": "", "passed": true, "source_edit": "" } ]
+}
+```
+*(القاعدة: `learnings[]` تُضاف بنمط `append-only` ولا يُحذف أي سجل فشل أو تعارض.)*
 
 ## الحلقة الإلزامية (`The BDEAO + Compound Loop`)
 ```text

@@ -4,6 +4,8 @@ description: Shared Egyptian Retail & F&B social content calendar skill built fr
 metadata:
   version: 1.0.0
   wave: wave-2a
+  routing: conditional
+  trigger_condition: "When building weekly/monthly social calendars or 3-Phase Content Cards (Trigger -> Engagement -> Influence/Conversion)"
   domain: Retail & F&B (B2C — Egypt)
   sources:
     - https://github.com/coreyhaines31/marketingskills/blob/main/skills/social/SKILL.md
@@ -11,6 +13,8 @@ metadata:
 ---
 
 # Content Calendar (Retail & F&B — B2C Egypt)
+
+> **حوكمة إلزامية (`VoC < 5` & `Fact vs. Inference`):** افصل بصرياً بين **حقيقة مرصودة من `Agent 1`** و**استنتاج `PoN`** و**`[Human Entry Required]`**. أي زاوية محتوى أو `Persona` مبنية على `< 5` نقاط `VoC` مستقلة تُوسم **`tentative`**.
 
 ## الوظيفة (Role)
 بناء **تقويم محتوى أسبوعي أو شهري قابل للتنفيذ فعلاً لفرق المحلات والمطاعم الصغيرة في مصر** — مبني على أدلة `Agent 1` (أعلى صيغ أداءً، أسئلة الجمهور الفعلية، والعروض النشطة)، بدون إجبار العميل على كتابة مدونات (`Blogs`) أو تقليد معادلات `B2B/SEO`.

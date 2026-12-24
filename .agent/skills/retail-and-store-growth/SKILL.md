@@ -4,6 +4,8 @@ description: Practical Egyptian store-level growth skill combining local Maps/NA
 metadata:
   version: 1.0.0
   wave: wave-2b-2
+  routing: conditional
+  trigger_condition: "When auditing Maps/NAP footfall, POS/cashier execution, discount/clearance safety, or small-shop loyalty"
   domain: Retail & F&B (B2C — Egypt)
   sources:
     - https://github.com/sushpadhye6789/retail-marketing-skills/blob/main/skills/local-marketing/SKILL.md
@@ -16,6 +18,10 @@ metadata:
 ---
 
 # Retail & Store Growth (Egypt — Local Branches, Offers & Repeat Visits)
+
+> **حوكمة إلزامية (`VoC < 5` & `Fact vs. Inference`):** افصل بصرياً بين **حقيقة مرصودة من `Agent 1`** و**استنتاج `PoN`** و**`[Human Entry Required]`**. أي توصية ولاء أو تسعير/خصم معتمدة على `< 5` نقاط `VoC` مستقلة تُوسم **`tentative`**.
+>
+> **الملكية الحصرية (`NAP`):** هذه المهارة هي **المالك الوحيد** لتدقيق وتوحيد **`NAP`** و`Google Maps` داخل `Agent 2` (تشير إليها `brand-management` كرابط فقط).
 
 ## الوظيفة (Role)
 زيادة **الزيارات الفعلية للفرع (`Footfall`)، وتحويل الزائر لمشتري عند الكاشير (`POS`)، وحماية الهامش من فخ الخصومات الدائمة، وبناء تكرار شراء وولاء بسيط وواقعي** يناسب المحلات والمطاعم الصغيرة في مصر (بدون افتراض أنظمة CRM معقدة غير موجودة).
