@@ -2,7 +2,7 @@
 name: customer-research
 description: Synthesizes voice-of-customer (VoC), reviews, comments, and B2C buying signals from Agent 1's Evidence Package into attributed insights, counterevidence, and draft Egyptian Retail & F&B personas without fabricating quotes or generalizing small samples.
 metadata:
-  version: 1.0.0
+  version: 1.1.0
   wave: wave-1
   domain: Retail & F&B (B2C — Egypt)
   sources:
@@ -45,6 +45,22 @@ metadata:
 |---|---|---|---|---|---|
 
 قيم `status` المسموحة حرفياً: `verified` \| `inferred` \| `unavailable` \| `not applicable` (وملاحظات العميل غير المدعومة بدليل تُوسم `reported signal`).
+
+### 2.1 بوابة فلترة الإشارة من الضوضاء وتصنيف الأدلة (`Signal vs. Noise Gate`)
+
+**قاعدة عدّ إلزامية:** يُمنع حساب أي تعليق أو تقييم ضمن عتبة **`VoC >= 5`** أو بناء `Persona` قبل تمرير كل عنصر عبر جدول الفلترة التالي:
+
+| التصنيف | أمثلة فعلية من السوشيال والمراجعات المصرية | يُحسب في `VoC`؟ |
+|---|---|---|
+| **`Noise / Zero Signal` (يُستبعد)** | "مبروك"، "بالتوفيق"، "ماشاء الله"، "جميل/تحفة" بدون سبب، إيموجي فقط، ملصقات `GIPHY`، منشن بلا رأي، "Follow/متابعة"، أو ردود البراند نفسه | **لا (`0`)** |
+| **`Weak Interest` (مؤشر احتكاك)** | "بكام؟"، "العنوان فين؟"، "بتوصلوا لـ X؟"، "المقاس ده موجود؟" | **يُسجّل تحت `Objection / Friction` منفصلاً ولا يرفع عدّ شكاوى/رغبات الجودة** |
+| **`Substantive Signal` (إشارة حقيقية)** | يوضح أحد الأبعاد الـ 7: `Trigger`, `Pain`, `JTBD`, `Desire`, `Objection`, `Alternative`, أو `Decision Criteria` | **نعم (`1` لكل عميل/مصدر مستقل)** |
+
+#### قواعد الصدق عند تصنيف الإشارات
+- **ترتيب موثوقية المصدر:** رسالة DM/شكوى مفصّلة أقوى من مراجعة `Google Maps` موثّقة، وكلاهما أقوى من تعليق عام منفرد. لا تجمع تعليقات مكررة لنفس الحساب.
+- **حفظ النص الحرفي (`Echo Language`):** انقل عبارة العميل بلهجتها وأخطائها كما هي بدون تهذيب.
+- **تكرار النمط:** `3+` مصادر مستقلة = **`High (Confirmed)`**، مصدران = **`Medium (Emerging)`**، مصدر واحد = **`Low (Anecdotal)`** *(توافقاً مع `### 3.` أدناه)*. لو قلّ `Substantive Signal` عن `5` بعد الفلترة اكتب: `VoC < 5 بعد استبعاد الضوضاء`.
+- **فجوة القول والفعل (`Say-Do Gap`):** قارن بين ما يُقال ("حلو أوي") وبين السلوك الظاهر (تكرار "بكام؟" بلا رد ظاهر أو شكاوى توصيل)، واختم بقسم **`ما لا نعرفه بعد`** بفجوتين صريحتين على الأقل.
 
 ### 3. ضوابط الجودة والتصنيف (`Research Quality Guardrails`)
 - **مستوى الثقة (`Confidence`):**

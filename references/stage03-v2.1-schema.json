@@ -1,0 +1,442 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Power of Now Agent 2 Stage03 v2.1.0 Output Contract",
+  "description": "Backward-compatible additive output contract for Agent 2 v2.1.0 runs. Preserves all v2.0.0 fields consumed by scripts/sync_agent2_to_supabase.py and dashboard/index.html while enforcing EX-01 through EX-13 fields.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "agent_version",
+    "brand_id",
+    "brand_name",
+    "brand_slug",
+    "market_role",
+    "governorate",
+    "sector",
+    "sub_sector_track",
+    "run_slug",
+    "run_type",
+    "entry_wedge",
+    "status",
+    "evidence_cutoff",
+    "skills_invoked",
+    "skills_skipped_by_conditional_routing",
+    "deliverables"
+  ],
+  "properties": {
+    "schema_version": { "const": "2.1.0" },
+    "agent_version": { "const": "v2.1.0" },
+    "brand_id": { "type": "string", "format": "uuid" },
+    "brand_name": { "type": "string" },
+    "brand_slug": { "type": "string" },
+    "market_role": { "enum": ["local_battlefield", "inspiration_lab"] },
+    "governorate": { "type": "string" },
+    "sector": { "enum": ["F&B", "Apparel", "Retail"] },
+    "sub_sector_track": {
+      "enum": ["restaurant", "cafe_seating", "cafe_roastery", "apparel_retail"],
+      "description": "Enforces EX-08 3-sector sub-routing (splitting cafe_seating from cafe_roastery)."
+    },
+    "run_slug": { "type": "string" },
+    "run_type": { "type": "string" },
+    "entry_wedge": { "type": "string" },
+    "status": { "const": "draft_for_human_approval" },
+    "evidence_cutoff": { "type": "string" },
+    "skills_invoked": { "type": "array", "items": { "type": "string" } },
+    "skills_skipped_by_conditional_routing": { "type": "array", "items": { "type": "string" } },
+    "deliverables": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "prefixItems": [
+        { "$ref": "#/$defs/deliverable_1_current_pon_pov" },
+        { "$ref": "#/$defs/deliverable_2_master_campaign" },
+        { "$ref": "#/$defs/deliverable_3_activation_roadmap" },
+        { "$ref": "#/$defs/deliverable_4_content_cards_3phase" },
+        { "$ref": "#/$defs/deliverable_5_sales_enablement" },
+        { "$ref": "#/$defs/deliverable_6_personas_and_approval" }
+      ]
+    }
+  },
+  "$defs": {
+    "deliverable_base": {
+      "type": "object",
+      "required": ["section_order", "deliverable_type", "title", "visibility", "approval_status", "data"],
+      "properties": {
+        "section_order": { "type": "integer", "minimum": 1, "maximum": 6 },
+        "deliverable_type": { "type": "string" },
+        "title": { "type": "string" },
+        "visibility": { "enum": ["internal_only", "client_shareable"] },
+        "approval_status": { "type": "string" },
+        "data": { "type": "object" }
+      }
+    },
+    "deliverable_1_current_pon_pov": {
+      "allOf": [{ "$ref": "#/$defs/deliverable_base" }],
+      "properties": {
+        "section_order": { "const": 1 },
+        "deliverable_type": { "const": "current_pon_pov" },
+        "data": {
+          "type": "object",
+          "required": [
+            "diagnosis",
+            "pon_angle",
+            "why_z_not_x",
+            "tows_summary",
+            "fact_vs_inference",
+            "strategy_options",
+            "swap_test_check",
+            "local_moat_focus",
+            "voc_signal_audit"
+          ],
+          "properties": {
+            "diagnosis": { "type": "string" },
+            "pon_angle": { "type": "string" },
+            "why_z_not_x": { "type": "string" },
+            "tows_summary": {
+              "type": "object",
+              "required": ["SO", "WO", "ST", "WT"],
+              "properties": {
+                "SO": { "type": "string" },
+                "WO": { "type": "string" },
+                "ST": { "type": "string" },
+                "WT": { "type": "string" }
+              }
+            },
+            "fact_vs_inference": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["type", "text"],
+                "properties": {
+                  "type": { "enum": ["fact", "inference"] },
+                  "text": { "type": "string" }
+                }
+              }
+            },
+            "strategy_options": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "required": ["option", "core_drive", "expected_gain", "tradeoff_risk", "ops_requirement", "evidence_source"],
+                "properties": {
+                  "option": { "type": "string" },
+                  "core_drive": { "type": "string" },
+                  "expected_gain": { "type": "string" },
+                  "tradeoff_risk": { "type": "string" },
+                  "ops_requirement": { "type": "string" },
+                  "evidence_source": { "type": "string" }
+                }
+              }
+            },
+            "swap_test_check": {
+              "type": "object",
+              "required": ["named_competitor", "passed", "rationale"],
+              "properties": {
+                "named_competitor": { "type": "string" },
+                "passed": { "type": "boolean" },
+                "rationale": { "type": "string" }
+              }
+            },
+            "local_moat_focus": {
+              "type": "object",
+              "required": ["moat_type", "status", "evidence"],
+              "properties": {
+                "moat_type": { "enum": ["owned_audience", "brand_intangible", "habit", "location_supply", "early_temporary_only"] },
+                "status": { "type": "string" },
+                "evidence": { "type": "string" }
+              }
+            },
+            "voc_signal_audit": {
+              "type": "object",
+              "required": ["substantive_count", "weak_interest_count", "noise_excluded_count", "voc_gate_status", "what_we_dont_know_yet"],
+              "properties": {
+                "substantive_count": { "type": "integer", "minimum": 0 },
+                "weak_interest_count": { "type": "integer", "minimum": 0 },
+                "noise_excluded_count": { "type": "integer", "minimum": 0 },
+                "voc_gate_status": { "type": "string" },
+                "what_we_dont_know_yet": { "type": "array", "minItems": 2, "items": { "type": "string" } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "deliverable_2_master_campaign": {
+      "allOf": [{ "$ref": "#/$defs/deliverable_base" }],
+      "properties": {
+        "section_order": { "const": 2 },
+        "deliverable_type": { "const": "master_campaign" },
+        "data": {
+          "type": "object",
+          "required": ["campaign_id", "name", "start_date", "end_date", "sub_campaigns", "drasci_rows", "team_roster", "offer_scaffolding"],
+          "properties": {
+            "campaign_id": { "type": "string" },
+            "name": { "type": "string" },
+            "owner": { "type": "string" },
+            "markets": { "type": "string" },
+            "start_date": { "type": "string" },
+            "end_date": { "type": "string" },
+            "agency_lead": { "type": "string" },
+            "sign_off": { "type": "string" },
+            "business_objectives": { "type": "array", "items": { "type": "string" } },
+            "ranked_marketing_objectives": { "type": "array", "items": { "type": "string" } },
+            "mandatories": { "type": "object" },
+            "deliverables_summary": { "type": "array", "items": { "type": "string" } },
+            "timeline_reverts": { "type": "object" },
+            "budget": { "type": "object" },
+            "kpis": { "type": "object" },
+            "sub_campaigns": { "type": "array", "items": { "type": "object" } },
+            "drasci_rows": { "type": "array", "items": { "type": "object" } },
+            "team_roster": { "type": "array", "items": { "type": "object" } },
+            "offer_scaffolding": {
+              "type": "array",
+              "minItems": 1,
+              "description": "EX-01 6-slot commercial offer scaffolding with explicit placeholders only for missing numbers.",
+              "items": {
+                "type": "object",
+                "required": ["name", "core", "bonus_attach", "guarantee", "real_scarcity", "price_structure", "sector_track"],
+                "properties": {
+                  "name": { "type": "string" },
+                  "core": { "type": "string" },
+                  "bonus_attach": { "type": "string" },
+                  "guarantee": { "type": "string" },
+                  "real_scarcity": { "type": "string" },
+                  "price_structure": { "type": "string" },
+                  "sector_track": { "enum": ["restaurant", "cafe_seating", "cafe_roastery", "apparel_retail"] }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "deliverable_3_activation_roadmap": {
+      "allOf": [{ "$ref": "#/$defs/deliverable_base" }],
+      "properties": {
+        "section_order": { "const": 3 },
+        "deliverable_type": { "const": "activation_roadmap" },
+        "data": {
+          "type": "object",
+          "required": ["tracks"],
+          "properties": {
+            "tracks": { "type": "array", "items": { "type": "object" } }
+          }
+        }
+      }
+    },
+    "deliverable_4_content_cards_3phase": {
+      "allOf": [{ "$ref": "#/$defs/deliverable_base" }],
+      "properties": {
+        "section_order": { "const": 4 },
+        "deliverable_type": { "const": "content_cards_3phase" },
+        "data": {
+          "type": "object",
+          "required": ["cards"],
+          "properties": {
+            "cards": {
+              "type": "array",
+              "minItems": 3,
+              "items": {
+                "type": "object",
+                "required": [
+                  "card_id",
+                  "brand_id",
+                  "campaign_ref",
+                  "phase",
+                  "format",
+                  "publish_datetime",
+                  "platform_page",
+                  "approval_status",
+                  "copy_caption",
+                  "destination_link",
+                  "three_part_hook",
+                  "arabic_mobile_shot_list",
+                  "carousel_outline",
+                  "comment_reply_script",
+                  "whatsapp_closing_flow",
+                  "evidence_source",
+                  "confidence"
+                ],
+                "properties": {
+                  "card_id": { "type": "string" },
+                  "brand_id": { "type": "string", "format": "uuid" },
+                  "campaign_ref": { "type": "string" },
+                  "phase": { "enum": ["trigger", "engagement", "conversion", "Trigger", "Engagement", "Conversion"] },
+                  "format": { "enum": ["reel", "carousel", "static", "story", "maps"] },
+                  "publish_datetime": { "type": "string" },
+                  "platform_page": { "type": "string" },
+                  "approval_status": { "type": "string" },
+                  "copy_caption": { "type": "string" },
+                  "destination_link": { "type": "string" },
+                  "creative_prompt": { "type": "string", "description": "Optional secondary visual appendix only; never replaces Arabic execution fields." },
+                  "three_part_hook": {
+                    "type": "object",
+                    "required": ["visual_action", "spoken_line", "on_screen_caption"],
+                    "properties": {
+                      "visual_action": { "type": "string" },
+                      "spoken_line": { "type": "string" },
+                      "on_screen_caption": { "type": "string" }
+                    }
+                  },
+                  "arabic_mobile_shot_list": {
+                    "oneOf": [
+                      { "const": "N/A - static/carousel" },
+                      {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "object",
+                          "required": ["beat", "time", "shot", "on_screen_text", "audio_sfx", "cut"],
+                          "properties": {
+                            "beat": { "type": "string" },
+                            "time": { "type": "string" },
+                            "shot": { "type": "string" },
+                            "on_screen_text": { "type": "string" },
+                            "audio_sfx": { "type": "string" },
+                            "cut": { "type": "string" }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "carousel_outline": {
+                    "oneOf": [
+                      { "type": "null" },
+                      {
+                        "type": "array",
+                        "minItems": 4,
+                        "maxItems": 6,
+                        "items": {
+                          "type": "object",
+                          "required": ["slide", "role", "content"],
+                          "properties": {
+                            "slide": { "type": "integer" },
+                            "role": { "type": "string" },
+                            "content": { "type": "string" }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "comment_reply_script": { "type": "string" },
+                  "whatsapp_closing_flow": {
+                    "type": "object",
+                    "required": ["turn_1_comment", "turn_2_dm", "turn_3_whatsapp"],
+                    "properties": {
+                      "turn_1_comment": { "type": "string" },
+                      "turn_2_dm": { "type": "string" },
+                      "turn_3_whatsapp": { "type": "string" }
+                    }
+                  },
+                  "evidence_source": { "type": "string" },
+                  "confidence": { "enum": ["high", "medium", "low", "tentative"] }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "deliverable_5_sales_enablement": {
+      "allOf": [{ "$ref": "#/$defs/deliverable_base" }],
+      "properties": {
+        "section_order": { "const": 5 },
+        "deliverable_type": { "const": "sales_enablement" },
+        "data": {
+          "type": "object",
+          "required": [
+            "pitch_the_fix_opener",
+            "two_line_before_after_teardown",
+            "objections",
+            "sales_deck_6slides",
+            "discovery_wtp_questions"
+          ],
+          "properties": {
+            "pitch_the_fix_opener": { "type": "string" },
+            "two_line_before_after_teardown": {
+              "type": "object",
+              "required": ["before_observed_gap", "after_entry_wedge_z", "followup_cap_note"],
+              "properties": {
+                "before_observed_gap": { "type": "string" },
+                "after_entry_wedge_z": { "type": "string" },
+                "followup_cap_note": { "type": "string" }
+              }
+            },
+            "objections": {
+              "type": "array",
+              "minItems": 5,
+              "maxItems": 5,
+              "items": {
+                "type": "object",
+                "required": ["category", "objection", "real_reason", "response", "evidence", "followup"],
+                "properties": {
+                  "category": { "type": "string" },
+                  "objection": { "type": "string" },
+                  "real_reason": { "type": "string" },
+                  "response": { "type": "string" },
+                  "evidence": { "type": "string" },
+                  "followup": { "type": "string" }
+                }
+              }
+            },
+            "sales_deck_6slides": {
+              "type": "array",
+              "minItems": 6,
+              "maxItems": 6,
+              "items": {
+                "type": "object",
+                "required": ["slide", "title", "point", "brand_observed_fact"],
+                "properties": {
+                  "slide": { "type": "integer", "minimum": 1, "maximum": 6 },
+                  "title": { "type": "string" },
+                  "point": { "type": "string" },
+                  "brand_observed_fact": { "type": "string" },
+                  "out_of_scope": { "type": "string" },
+                  "not_best_fit_when": { "type": "string" }
+                }
+              }
+            },
+            "discovery_wtp_questions": { "type": "array", "items": { "type": "object" } }
+          }
+        }
+      }
+    },
+    "deliverable_6_personas_and_approval": {
+      "allOf": [{ "$ref": "#/$defs/deliverable_base" }],
+      "properties": {
+        "section_order": { "const": 6 },
+        "deliverable_type": { "const": "personas_and_approval" },
+        "data": {
+          "type": "object",
+          "required": ["client_icp_note", "personas", "human_approval_checklist", "delta_loop_closeout", "anti_slop_gate_audit"],
+          "properties": {
+            "client_icp_note": { "type": "string" },
+            "personas": { "type": "array", "items": { "type": "object" } },
+            "human_approval_checklist": { "type": "array", "items": { "type": "string" } },
+            "delta_loop_closeout": {
+              "type": "object",
+              "required": ["applied_priors", "observed_delta", "next_brief_change"],
+              "properties": {
+                "applied_priors": { "type": "string" },
+                "observed_delta": { "type": "string" },
+                "next_brief_change": { "type": "string" }
+              }
+            },
+            "anti_slop_gate_audit": {
+              "type": "object",
+              "required": ["em_dash_count", "contrast_cliche_count", "swap_test_passed", "perfect_balance_avoided", "verdict"],
+              "properties": {
+                "em_dash_count": { "type": "integer", "const": 0 },
+                "contrast_cliche_count": { "type": "integer", "const": 0 },
+                "swap_test_passed": { "type": "boolean" },
+                "perfect_balance_avoided": { "type": "boolean" },
+                "verdict": { "enum": ["PASS", "FAIL"] }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

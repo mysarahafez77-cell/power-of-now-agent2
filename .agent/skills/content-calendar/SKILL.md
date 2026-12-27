@@ -2,7 +2,7 @@
 name: content-calendar
 description: Shared Egyptian Retail & F&B social content calendar skill built from coreyhaines31/marketingskills social & local content-strategy principles — replaces blog/SEO defaults with Reels/TikTok/Carousels/Stories/FB Offers/Maps, mandatory per-post linkage, and Content Atoms repurposing.
 metadata:
-  version: 1.0.0
+  version: 1.0.1
   wave: wave-2a
   routing: conditional
   trigger_condition: "When building weekly/monthly social calendars or 3-Phase Content Cards (Trigger -> Engagement -> Influence/Conversion)"
@@ -34,7 +34,7 @@ metadata:
 ### 1. قلب معادلة `60 / 30 / 10` (وداعاً لـ `Blogs / SEO`)
 بدل معادلة المدونات (`60% searchable / 30% shareable / 10% experimental`) غير المناسبة لمطعم أو محل ملابس محلي، استخدم **توزيع القيمة المحلي المعتمد على القنوات القصيرة والسريعة**:
 - **`50%` اكتشاف ووصول محلي (`Discovery / Reach`):** `Reels` / `TikTok` (إن وُجد أو قيد الاختبار) — كواليس وتصنيع/تلبيس، مشاهد سريعة، زوايا جاذبة للـ Feed.
-- **`35%` ثقة وقرار شراء (`Trust / Conversion`):** `Carousels` / `FB Native & Offers` / `Stories` / تحديثات **`Google Maps`** (سعر واضح، مقاسات/مكونات، عنوان وساعات عمل، ردود على الأسئلة المتكررة).
+- **`35%` ثقة وقرار شراء (`Trust / Conversion`):** `Carousels` *(وفق قالب الكاروسيل المرن `4–6` شرائح في `ad-creative §5`)* / `FB Native & Offers` / `Stories` / تحديثات **`Google Maps`** (سعر واضح، مقاسات/مكونات، عنوان وساعات عمل، ردود على الأسئلة المتكررة).
 - **`15%` تجريب سريع (`Experimental`):** صيغ أو هوكات جديدة لاختبار زاوية أو مناسبة/موسم بتكلفة إنتاج منخفضة.
 > **نافذة قياس النسبة:** توزيع **`50 / 35 / 15`** يُقاس على **خطة شهر كامل** (وليس عيّنة أسبوع واحد من `4–5` بوستات)، مع إلزام وجود **خانة تجريب (`Experimental`) واحدة على الأقل كل أسبوعين**.
 

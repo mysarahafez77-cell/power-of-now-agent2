@@ -2,7 +2,7 @@
 name: compound-learning
 description: Closes the BDEAO + Compound loop (Brief -> Draft -> Execute -> Analyse -> Optimise -> Compound) for Egyptian Retail & F&B with structured learning entries, freshness/expiry governance, and strict Client Isolation.
 metadata:
-  version: 1.0.0
+  version: 1.1.0
   wave: wave-2b-1
   routing: conditional
   trigger_condition: "Step 0 (read existing brand learning_log.json if present) and post-campaign closeout after performance-analysis"
@@ -33,6 +33,16 @@ metadata:
 }
 ```
 *(القاعدة: `learnings[]` تُضاف بنمط `append-only` ولا يُحذف أي سجل فشل أو تعارض.)*
+
+### بروتوكول الخطوة 0 وحلقة الـ Delta (`Mandatory Step-0 & Delta-Loop`)
+1. **فحص/إنشاء إلزامي في الخطوة 0 (`Read or Create`):** قبل تشغيل أي مهارة من `Wave 1` أو `Wave 2`، افحص وجود `clients/<brand_slug>/learning_log.json`.
+   - **إذا وُجد:** اقرأ `preferences` و`learnings[]` النشطة (غير المنتهية `review_by`) و`checks[]`، واذكر في سطر واحد أي درس تم تطبيقه فعلاً في المهمة الحالية.
+   - **إذا لم يوجد:** أنشئ الملف فوراً (بعد موافقة مسار العميل) بالهيكل القياسي أعلاه وقيم ابتدائية فارغة مربوطة بـ `brand_id` محدد فقط (`Client Isolation`). ممنوع نسخ دروس من مجلد عميل آخر.
+2. **تثبيت تعديلات المالك في `checks[]`:** كل تعديل بشري يصحّح نبرة أو عرضاً أو كلمة مرفوضة يتحوّل تلقائياً إلى `1–3` فحوص `yes/no` داخل `checks[]` (مع `source_edit`) وتُفحص بصمت قبل تسليم أي جولة تالية.
+3. **خطاف `Delta-Loop` بعد كل جولة تنفيذية:** قبل إغلاق أي جولة (`vN`) والانتقال لـ `vN+1`، أضف قسماً من 3 سطور داخل مخرج الإغلاق:
+   - `Applied Priors`: أي سجل `LRN-*` أو `CHK-*` غيّر مخرج هذه الجولة.
+   - `Observed Delta`: الفرق الحقيقي مقابل الجولة السابقة بنفس النافذة والمقياس (أو `unavailable`).
+   - `Next Brief Change`: تعديل تشغيلي واحد يدخل `learnings[]` (بنمط `append-only`) ليطبّقه الـ `Brief` القادم.
 
 ## الحلقة الإلزامية (`The BDEAO + Compound Loop`)
 ```text

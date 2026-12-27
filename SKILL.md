@@ -2,7 +2,7 @@
 name: agent-2-strategist
 description: Power of Now Master Marketing Strategist Agent (Retail & F&B, B2C). Operates exclusively on verified Agent 1 Supabase data and the unified 8-field Evidence Package, orchestrating Specialist Skills to deliver evidence-backed Egyptian Arabic marketing strategy.
 metadata:
-  version: 2.0.0
+  version: 2.1.0
   status: production-ready
   language: Egyptian Arabic + English marketing terms
   domain: Retail & F&B (B2C)
@@ -49,6 +49,31 @@ metadata:
 7. **`Versioning`:** كل مخرج استراتيجي أو بريف أو سجل تعلّم يحمل رقم إصدار (`v1`, `v2`, ...) وتاريخه وسبب التعديل، بدون مسح صامت للنسخ السابقة المؤكدة.
 8. **`Client Isolation`:** ممنوع خلط بيانات أو تعليقات أو أسرار أو خطط عميل بعميل آخر؛ يُربط كل سجل وكل حزمة بـ `brand_id` محدد ومُتحقَّق منه.
 
+## 2.1 بوابات جودة المخرجات التجارية والاستراتيجية
+
+### أ) هيكلة العرض التجاري رغم نقص الأرقام (`G-AG-01`: Offer Scaffolding)
+عند غياب `Food Cost %` أو أسعار 2026 الحالية أو الميزانية، لا تتوقف عند عبارة "لا توجد بيانات" ولا تخترع أرقاماً. صمّم هيكل العرض كاملاً بـ 6 خانات وضع `[سعر يُؤكَّد]` أو `[هامش يُؤكَّد]` أو `[Human Entry Required]` مكان الرقم الناقص فقط:
+| الخانة | المطلوب كتابته من بيانات البراند | مكان الـ Placeholder |
+|---|---|---|
+| اسم العرض (`Name`) | اسم مرتبط بموقف شراء فعلي عند البراند (صالة/شلة/مقاسات/تحميص) | بدون Placeholder |
+| المكوّن الأساسي (`Core`) | أصناف أو قطع موثّقة في `menu_items` أو `offers_log` أو الصور | يُكتب `unavailable` لو غير موثّق |
+| الإضافة / البونص (`Bonus/Attach`) | إضافة أو صوص أو مشروب أو خدمة تنسيق مقاس متاحة فعلاً | `[تكلفة الإضافة تُؤكَّد]` |
+| الضمان / تقليل المخاطرة (`Guarantee`) | سياسة استبدال أو وقت تجهيز يطبقه البراند اليوم فقط (والمقترح يُكتب "مقترح لاعتماد المالك") | `[Human Entry Required: اعتماد المالك]` |
+| الاستعجال الحقيقي (`Real Scarcity`) | وقت محدد (يوم/ساعات عمل فعلية) أو نهاية موسم/دفعة حقيقية فقط | يُمنع اختراع عدّاد أو كمية وهمية |
+| السعر وهيكل الدفع (`Price`) | السعر النشط من `Agent 1` إن وُجد، مع فصل `archived_price` | `[سعر يُؤكَّد]` / `[هامش يُؤكَّد]` |
+
+### ب) جدول `strategy_options` الإلزامي (`G-AG-02`)
+في كل توصية استراتيجية أو تموضع أو خطة، أخرج 2 إلى 3 اتجاهات متمايزة قبل التوصية بمسار واحد:
+| الخيار (`Option`) | المحرك الأساسي (`Core Drive`) | المكسب المتوقع | المخاطرة / التضحية | متطلب التشغيل للنجاح | الدليل الحالي (`Source`) |
+|---|---|---|---|---|---|
+| `A` / `B` / `C` | دافع شرائي مختلف لكل خيار | ما الذي يتحسن؟ | ما الذي نتنازل عنه؟ | شرط الميزانية أو الفريق أو الهامش | المصدر وتاريخه (`source + captured_at`) أو `unavailable` |
+
+### ج) بوابة الاتساق ومنع نسخ القوالب (`G-AG-03`: Anti-Template Cloning)
+قبل تسليم أي خطة أو حملات فرعية (`Sub-Campaigns`) أو شرائح عرض (`Deck`):
+1. **اختبار البصمة (`Swap Test`):** طبّق القاعدة المركزية في `positioning §2.1`؛ أي حملة فرعية أو شريحة يمكن نقلها لبراند آخر بمجرد تغيير الاسم تُرفض فوراً وتُعاد صياغتها من دليل هذا البراند.
+2. **فحص التعارض (`Consistency Check`):** راجع تطابق التواريخ والأسعار والقنوات والـ `Brand Tier` والقيود الحاكمة بين المخرجات، ووسم كل ادعاء بلا مصدر `[verify]`.
+3. **الخطورة:** `Blocking` (تعارض مع قيد حاكم أو `Brand Tier` أو سعر/وعد غير موثّق: يتوقف التسليم)، `Should fix` (صياغة عامة قابلة للتخصيص)، `Note` (معلومة للمراجعة).
+
 ---
 
 ## 3. عقد تسليم الأدلة الموحّد (`Unified 8-Field Evidence Package`)
@@ -94,7 +119,7 @@ Evidence Package (Step 0)
 |---|---|---|---|
 | `fnb-menu-engineering` | أدوار المنيو (`Range role`), الكومبو والـ Add-ons, توازن القنوات, و`Dayparting` (بوابة صارمة ضد غياب `Food Cost %`) | **`F&B` فقط** | Active (`Wave 2A`) |
 | `content-calendar` | تقويم أسبوعي/شهري مصري (`Reels/TikTok/Carousels/Stories/FB Offers/Maps`) بربط إلزامي و`Content Atoms` | `Retail & F&B` | Active (`Wave 2A`) |
-| `production-brief` | موجز حملة موحد يمنع انجراف الرسالة/العرض + `DM/POS Script` + `Shot List` بالمصري + جاهزية `T34` | `Retail & F&B` | Active (`Wave 2A`) |
+| `production-brief` | موجز حملة موحد يمنع انجراف الرسالة/العرض + `DM/POS Script` بالإحالة إلى `video` للـ `Shot List` + جاهزية `T34` | `Retail & F&B` | Active (`Wave 2A`) |
 
 ### ج) `Wave 2B-1` — الحلقة التشغيلية والتعلّم (`Execution & Learning Loop` — **Active**)
 | المهارة | الدور باختصار | النطاق | الحالة |
@@ -138,6 +163,28 @@ Step 0: Evidence Package (Agent 1 — Read-Only) + clients/<brand_slug>/learning
 - **تبقى في `Agent 1` فقط (لا تُنسَخ لـ `Agent 2`):** **`reverse-engineer-marketing`** + كامل محرك السحب والداشبورد والجسر.
 - **مستبعدة نهائياً:** **`Paid Ads Execution`** (إدارة الميزانيات والمزايدات مباشرة)، **`Email Automation`**، و**`scayver/marketing-skills`**.
 - **مهارات `Wing 3` المدمجة مسبقاً (ممنوع إعادة نسخها):** `product-marketing` (في `marketing-strategy`)، `competitor-profiling` (في `competitive-intelligence`)، و`content-strategy` (في `content-calendar`).
+
+### ط) عقد بطاقات المحتوى وتوجيه القطاعات الـ 3 (`content_cards_3phase` & Sector Routing)
+
+**1. عقد مخرجات `content_cards_3phase` (بدلاً من `creative_prompt` الإنجليزي المجرد):**
+يُمنع تسليم بطاقة محتوى تحتوي فقط على `creative_prompt` لتوليد صورة AI بالإنجليزية. كل بطاقة في المراحل الـ 3 (`Trigger` / `Engagement` / `Conversion`) يجب أن تخرج بهذه الحقول:
+- `card_id` | `brand_id` | `phase` (`trigger|engagement|conversion`) | `format` (`reel|carousel|static|story|maps`)
+- `three_part_hook`: `{visual_action, spoken_line, on_screen_caption}` (وفق `ad-creative` بدون تكرار بين العناصر الثلاثة)
+- `arabic_mobile_shot_list`: إحالة لـ `Beat Sheet` مخصص بالموبايل من مهارة `video` (أو `"N/A - static/carousel"`)
+- `carousel_outline`: مخطط شرائح الكاروسيل من `ad-creative` عند اختيار `format = carousel` (وإلا `null`)
+- `comment_reply_script`: رد تعليق مصري مباشر ينقل السائل للـ `DM` أو الواتساب
+- `whatsapp_closing_flow`: مسار إغلاق طلب من 3 رسائل متوافق مع القطاع من `copywriting` (بصيغة opt-in، ووسم `[سعر يُؤكَّد]` لأي سعر ناقص)
+- `evidence_source` & `confidence` (`tentative` عند `VoC < 5`)
+*(استخدام `creative_prompt` الإنجليزي مسموح فقط كملحق بصري ثانوي لا يغني عن الحقول أعلاه.)*
+
+**2. التوجيه الفرعي حسب القطاع (`3-Sector Sub-Routing`):**
+| القطاع | المهارات والأقسام الفعالة | تركيز التصوير والإغلاق | محظور خلطه (`Sector Guard`) |
+|---|---|---|---|
+| **مطعم (`Restaurant`)** | `fnb-menu-engineering` + قالب `F&B` في `video` + مسار إغلاق دليفري/صالة في `copywriting` | حجم الطبق، مطة/قرمشة، كومبو vs فردي، عنوان ومنطقة التوصيل | ممنوع مصطلحات مقاسات/تلبيس/استبدال أو بن وحمص |
+| **كافيه / محمصة (`Cafe / Roastery`)** | `fnb-menu-engineering` (فصل مشروب/جلسة عن حبوب البن) + لقطات استخلاص/طحن + مسار إغلاق حجز/طلب بن | تفاصيل المشروب/الحلى وأوقات العمل؛ الجو/المقاعد (لو الصالة مثبتة)؛ الإيحاء والتحميص ودرجة الطحن (للمحامص/بيع البن فقط عند ثبوتها) | ممنوع قوالب عروض برجر/وجبات أو مصطلحات ملابس |
+| **ملابس / ريتيل (`Apparel / Retail`)** | `retail-and-store-growth` + قالب `Apparel/Retail` في `video` + مسار إغلاق مقاس/لون/فرع | `Fit` بالحركة، تقريب خامة وتقفيل، جدول مقاسات وألوان، سياسة الاستبدال | ممنوع `fnb-menu-engineering` أو أي لغة مطاعم/كافيهات |
+
+> **مرجع عقد JSON الإلزامي لـ `v2.1.0`:** يلتزم أي تشغيل `stage03` بملف العقد [`references/stage03-v2.1-schema.json`](references/stage03-v2.1-schema.json) (متوافق إضافياً بالكامل مع `scripts/sync_agent2_to_supabase.py` و`dashboard/index.html` بدون كسر الحقول الحالية).
 
 ---
 
