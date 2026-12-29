@@ -2,7 +2,7 @@
 name: agent-2-strategist
 description: Power of Now Master Marketing Strategist Agent (Retail & F&B, B2C). Operates exclusively on verified Agent 1 Supabase data and the unified 8-field Evidence Package, orchestrating Specialist Skills to deliver evidence-backed Egyptian Arabic marketing strategy.
 metadata:
-  version: 2.1.0
+  version: 2.2.0
   status: production-ready
   language: Egyptian Arabic + English marketing terms
   domain: Retail & F&B (B2C)
@@ -184,7 +184,44 @@ Step 0: Evidence Package (Agent 1 — Read-Only) + clients/<brand_slug>/learning
 | **كافيه / محمصة (`Cafe / Roastery`)** | `fnb-menu-engineering` (فصل مشروب/جلسة عن حبوب البن) + لقطات استخلاص/طحن + مسار إغلاق حجز/طلب بن | تفاصيل المشروب/الحلى وأوقات العمل؛ الجو/المقاعد (لو الصالة مثبتة)؛ الإيحاء والتحميص ودرجة الطحن (للمحامص/بيع البن فقط عند ثبوتها) | ممنوع قوالب عروض برجر/وجبات أو مصطلحات ملابس |
 | **ملابس / ريتيل (`Apparel / Retail`)** | `retail-and-store-growth` + قالب `Apparel/Retail` في `video` + مسار إغلاق مقاس/لون/فرع | `Fit` بالحركة، تقريب خامة وتقفيل، جدول مقاسات وألوان، سياسة الاستبدال | ممنوع `fnb-menu-engineering` أو أي لغة مطاعم/كافيهات |
 
-> **مرجع عقد JSON الإلزامي لـ `v2.1.0`:** يلتزم أي تشغيل `stage03` بملف العقد [`references/stage03-v2.1-schema.json`](references/stage03-v2.1-schema.json) (متوافق إضافياً بالكامل مع `scripts/sync_agent2_to_supabase.py` و`dashboard/index.html` بدون كسر الحقول الحالية).
+> **مرجع عقد JSON الإلزامي لـ `v2.1.0` / `v2.2.0`:** يلتزم أي تشغيل `stage03` بملف العقد [`references/stage03-v2.1-schema.json`](references/stage03-v2.1-schema.json) (متوافق إضافياً بالكامل مع `scripts/sync_agent2_to_supabase.py` و`dashboard/index.html` بدون كسر الحقول الحالية).
+
+### ي) وضع صفحة ملكنا (`Own-Media Mode`: `own_media_buzz`)
+
+يعمل `Agent 2` بدءاً من **`v2.2.0`** في وضعين منفصلين تماماً حتى لا تختلط لغة بيع العملاء بلغة بناء صفحاتنا الخاصة:
+
+| الوضع (`operating_mode`) | متى يُستخدم؟ | المخرجات الأساسية | ما يُتخطّى تلقائياً |
+|---|---|---|---|
+| **`client_agency`** *(الافتراضي)* | أي براند عميل خارجي (`F&B` أو `Retail`) | التشخيص، التموضع، الحملة، المحتوى، **`sales-enablement`** (`Pitch-the-Fix`) | لا يوجد |
+| **`own_media_buzz`** *(صفحتنا الخاصة)* | صفحاتنا المملوكة لنا (مثل **صفحة الإسماعيلية لرمضان: قلبان، خروجات، `Hidden Gems`، ألعاب، عروض**) | هوية الصفحة، سلاسل المحتوى المتكررة، خطة الـ `30` يوماً، حلقات التفاعل والمنشن، وبريفات صور `AI` جاهزة | **`sales-enablement`** و`discovery_wtp_questions` وأي عرض بيع عميل |
+
+**مسار التشغيل الإلزامي لوضع `own_media_buzz`:**
+```text
+Step 0: Evidence Package (Ismailia local_battlefield + inspiration_lab كمرجع أفكار فقط)
+  1. market-research + competitive-intelligence (فراغات المحتوى المحلي في الإسماعيلية)
+  2. positioning (تحليل التمايز + ERRC + هوية الصفحة ووعدها للجمهور)
+  3. content-calendar (خطة 30 يوماً + سلاسل متكررة أسبوعية + حلقات منشن ومشاركة)
+  4. ad-creative + copywriting (هوكات توقف السكرول، كابشن مصري طبيعي، أسئلة تعليقات، بريفات صور AI)
+  (Optional) performance-analysis + compound-learning بعد أول أسبوع نشر
+```
+
+**حاجز صدق الصور التخيّلية (`AI-Visual Truth Guardrail`):**
+يجب وسم **كل بريف بصري** في وضع `own_media_buzz` بواحد من الوسوم الـ 4 التالية:
+- **`ai_editorial_art`:** رسم أو كولاج فني/تخيّلي للأجواء والمواسم (آمن 100% بالـ `AI`).
+- **`ai_game_card`:** بطاقات ألعاب، تصويت، ألغاز، مقارنات وتحديات تفاعلية (آمن 100% بالـ `AI`).
+- **`ai_infographic`:** خرائط، قوائم خروجات، أدلة أسعار، وجداول عروض (آمن 100% بالـ `AI` بشرط الأرقام الموثّقة فقط).
+- **`real_venue_required`:** أماكن حقيقية في الإسماعيلية (`Hidden Gems` أو مطاعم وكافيهات فعلية). **ممنوع** توليد صورة `AI` واقعية توحي أنها صورة المكان الحقيقي إذا كان شكله الفعلي مختلفاً، حفاظاً على ثقة الجمهور؛ يُستخدم هنا رسم فني موضح أنه تعبيري أو تُطلب صورة حقيقية من المكان أو الصفحة المرجعية.
+
+### ك) الفصل الإلزامي بين تحليل المنافسين وتحليل التمايز (`Competitor Analysis` vs. `Differentiation Analysis`)
+
+يمنع `Agent 2` الخلط بين قراءة المنافسين وبناء ميزة تنافسية مستقلة:
+
+| المحور | تحليل المنافسين (`Competitor Analysis`) | تحليل التمايز (`Differentiation Analysis`) |
+|---|---|---|
+| **المهارة المالكة** | **`competitive-intelligence`** (`§2.1`) | **`positioning`** (`§2.1`) |
+| **السؤال الأساسي** | من يتفوق اليوم في كل جبهة، وما هي نقاط الضعف المكشوفة؟ | كيف نخرج من حرب الأسعار والتقليد ونحجز مساحة فاضية في ذهن الزبون؟ |
+| **المخرج المطلوب** | مصفوفة حرب السوق (`War Room`: الوصول، الريلز، الإعلانات، الخرائط، شفافية الأسعار) + نقطة ضعف القائد | تصنيف 3 مناطق (`Table Stakes` / `Battleground` / `White Space`) + مصفوفة **`ERRC`** (`Eliminate / Reduce / Raise / Create`) |
+| **الخطر لو استُخدم وحده** | يقود إلى تقليد المنافس الأقوى والدخول في حرب خصومات | ينفصل عن واقع قوة المنافسين لو لم يُبنَ على أرقام الرصد الحقيقية |
 
 ---
 

@@ -2,7 +2,7 @@
 name: competitive-intelligence
 description: Maps real B2C buying-situation alternatives and local Retail & F&B competitor benchmarks strictly from Agent 1 Supabase data, enforcing peer_match_type, market_role isolation, F&B menu proximity, and Observed/Inferred/Implication separation.
 metadata:
-  version: 1.0.0
+  version: 1.2.0
   wave: wave-1
   domain: Retail & F&B (B2C — Egypt)
   sources:
@@ -44,6 +44,24 @@ metadata:
      - **بديل مباشر (`Direct Substitute`):** نفس المنتج الأساسي (مثلاً: **برجر ضد برجر** حتى لو أحدهما `Food & Beverage` والآخر `Takeaway & Fast Food`).
      - **بديل وجبة غير مباشر (`Indirect Meal Substitute`):** فئة طعام مختلفة تسد نفس الجوع/المناسبة (مثلاً: **برجر ضد بيتزا**).
      - **بديل السلوك/عدم الشراء (`Status Quo / Inaction`):** الأكل في البيت أو تأجيل الشراء.
+
+### 2.1 الفرق بين تحليل المنافسين وتحليل التمايز + محاكاة حرب السوق (`War Room Simulation`)
+
+1. **فصل المهمة (ممنوع الخلط):**
+   - دور **`competitive-intelligence`** هنا هو **تحليل المنافسين (`Competitor Analysis`)** فقط: رصد من يكسب كل جبهة اليوم، ومن يتأخر، وأين توجد نقطة الضعف المكشوفة بالأدلة.
+   - دور **`positioning`** (بعد التسليم) هو **تحليل التمايز (`Differentiation Analysis`)**: تحويل هذه الفروق إلى مناطق (`Table Stakes` / `Battleground` / `White Space`) ومصفوفة **`ERRC`** تخرج البراند من حرب الأسعار والتقليد.
+2. **بروتوكول محاكاة حرب السوق (`Head-to-Head War Room Simulation`):**
+   عند مقارنة **2 إلى 4 براندات** من نفس القطاع داخل `local_battlefield` (مثل سؤال: *"لو قامت حرب بين البراندين دول بكرة، مين يكسب ومين يخسر وفي إيه؟"*):
+   - قيّم البراندات عبر **5 جبهات دليلية فقط** (ممنوع اختراع حصة سوقية أو أرباح):
+     1. **الوصول العضوي (`Organic Reach`):** مجموع المتابعين الموثّق في `social_metrics`.
+     2. **قوة الريلز والانتشار (`Viral Reels`):** أعلى مشاهدة في `top_reels` أو نسبة `reels_pct` في `media_mix`.
+     3. **الضغط الإعلاني (`Paid Pressure`):** عدد إعلانات `meta_ads` النشطة وقت السحب (مع التذكير بأن غياب الإعلان يعني غير مرصود وقت السحب، وليس توقفاً مؤكداً).
+     4. **ثقة خرائط جوجل (`Maps Trust`):** التقييم النجمي و`reviews_count` (مع إعلان `unavailable (G20)` بصدق عند غياب العدد).
+     5. **نظافة التحويل وشفافية السعر (`Conversion Hygiene`):** عدد الأصناف النشطة المسعّرة في `menu_items` مقابل وجود تعليقات تسأل `بكام / منيو / الأسعار`.
+   - **المخرجات الإلزامية للمحاكاة:**
+     - **فائز كل جبهة (`Front Winner`)** وأضعف طرف فيها بالدليل + `source + captured_at`.
+     - **حكم الحرب الإجمالي (`War Verdict`):** القائد الحالي بعدد الجبهات المحسومة (`X/5`)، وأقرب منافس له.
+     - **نقطة ضعف القائد المكشوفة (`Leader's Exposed Weak Flank`):** جبهة واحدة على الأقل يتفوق فيها المنافسون أو يسجل فيها القائد `0` أو `unavailable` أو تسريب سعر واضح.
 
 ### 3. فصل الطبقات الثلاث ومنع الادّعاء (`Observed / Inferred / Implication`)
 مدمج حرفياً من قواعد `competitor-profiling`:
